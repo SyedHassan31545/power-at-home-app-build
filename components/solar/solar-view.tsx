@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { Sun, Trash2 } from 'lucide-react'
+import { ChevronDown, Sun, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { apiRequest } from '@/lib/api'
@@ -277,10 +277,19 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
           </SectionCard>
 
           <details className="group rounded-2xl bg-card p-5 ring-1 ring-forest/10 open:ring-forest/20">
-            <summary className="cursor-pointer list-none font-display text-base font-semibold text-forest focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
-              Assumptions
-              <span className="ml-2 text-xs font-normal text-subtle">
-                (generation, self-consumption, lifetime, degradation, inflation)
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+              <span>
+                <span className="block font-display text-base font-semibold text-forest">
+                  Assumptions
+                </span>
+                <span className="mt-0.5 block text-sm leading-relaxed text-subtle">
+                  {formatNumber(toNumber(generationPerKw), 0)} units per kW ·{' '}
+                  {formatNumber(toNumber(selfConsumption), 0)}% self-consumed ·{' '}
+                  {formatNumber(toNumber(lifetimeYears), 0)} year life
+                </span>
+              </span>
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-forest transition-transform group-open:rotate-180">
+                <ChevronDown className="size-4" aria-hidden="true" />
               </span>
             </summary>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -5,8 +5,8 @@ import { BrandMark } from '@/components/shared/ui-bits'
 
 const SAMPLE_LINES = [
   { label: '0 – 100 units', rate: '22.00', amount: '2,200' },
-  { label: '101 – 200 units', rate: '28.00', amount: '2,800' },
-  { label: '201 – 300 units', rate: '31.00', amount: '3,100' },
+  { label: '100 – 200 units', rate: '28.00', amount: '2,800' },
+  { label: '200 – 300 units', rate: '31.00', amount: '3,100' },
   { label: 'Above 300 · 150 units', rate: '42.00', amount: '6,300' },
 ]
 

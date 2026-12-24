@@ -473,7 +473,52 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
             No usage logged yet. Even one log a day turns the trend chart into real data.
           </p>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            <ul className="flex flex-col gap-3 md:hidden">
+              {entries.slice(0, 12).map((entry) => (
+                <li
+                  key={entry.id}
+                  className="rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-medium text-forest">{entry.applianceName}</p>
+                      <p className="mt-0.5 text-xs text-subtle">{formatDate(entry.entryDate)}</p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={`Delete usage log for ${entry.applianceName} on ${formatDate(entry.entryDate)}`}
+                      onClick={() => setDeletingEntry(entry)}
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    >
+                      <Trash2 className="size-3.5" aria-hidden="true" />
+                    </Button>
+                  </div>
+                  <dl className="mt-3 grid grid-cols-3 gap-3 border-t border-border/70 pt-3 text-sm">
+                    <div>
+                      <dt className="text-xs text-subtle">Hours</dt>
+                      <dd className="tabular mt-0.5 text-forest">
+                        {formatNumber(entry.hours, 1)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-subtle">Units</dt>
+                      <dd className="tabular mt-0.5 text-forest">{entry.quantity}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-subtle">Energy</dt>
+                      <dd className="tabular mt-0.5 font-medium text-forest">
+                        {formatNumber(entry.kwh, 2)} kWh
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+
+            <div className="hidden overflow-x-auto md:block">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -517,7 +562,8 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
                 ))}
               </TableBody>
             </Table>
-          </div>
+            </div>
+          </>
         )}
       </SectionCard>
 

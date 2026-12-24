@@ -1,19 +1,17 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Manrope, Sora } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
-const sora = Sora({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-sora',
-  weight: ['400', '500', '600', '700'],
+  variable: '--font-bricolage',
 })
 
-const manrope = Manrope({
+const instrument = Instrument_Sans({
   subsets: ['latin'],
-  variable: '--font-manrope',
-  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-instrument',
 })
 
 export const metadata: Metadata = {
@@ -40,7 +38,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`bg-background ${sora.variable} ${manrope.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`bg-background ${bricolage.variable} ${instrument.variable}`}
+    >
       <body className="font-sans antialiased">
         {children}
         <Toaster position="top-center" richColors />

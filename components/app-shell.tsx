@@ -21,15 +21,33 @@ import { BrandMark } from '@/components/shared/ui-bits'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 
-const NAV_ITEMS = [
-  { href: '/app', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/app/appliances', label: 'Appliances', icon: Plug },
-  { href: '/app/analytics', label: 'Analytics', icon: ChartNoAxesColumn },
-  { href: '/app/bill', label: 'Bill calculator', icon: Calculator },
-  { href: '/app/solar', label: 'Solar', icon: Sun },
-  { href: '/app/load-shedding', label: 'Load shedding', icon: Clock },
-  { href: '/app/household', label: 'Household', icon: Users },
-  { href: '/app/settings', label: 'Settings', icon: Settings },
+const NAV_GROUPS = [
+  {
+    label: 'Overview',
+    items: [{ href: '/app', label: 'Dashboard', icon: LayoutDashboard }],
+  },
+  {
+    label: 'Your home',
+    items: [
+      { href: '/app/appliances', label: 'Appliances', icon: Plug },
+      { href: '/app/analytics', label: 'Analytics', icon: ChartNoAxesColumn },
+    ],
+  },
+  {
+    label: 'Plan ahead',
+    items: [
+      { href: '/app/bill', label: 'Bill calculator', icon: Calculator },
+      { href: '/app/solar', label: 'Solar', icon: Sun },
+      { href: '/app/load-shedding', label: 'Load shedding', icon: Clock },
+    ],
+  },
+  {
+    label: 'Household',
+    items: [
+      { href: '/app/household', label: 'Members & invite', icon: Users },
+      { href: '/app/settings', label: 'Settings', icon: Settings },
+    ],
+  },
 ]
 
 function initialsOf(name: string): string {
@@ -79,31 +97,38 @@ function SidebarContent({
         </div>
       </div>
 
-      <nav aria-label="App navigation" className="flex-1 overflow-y-auto px-3">
-        <ul className="flex flex-col gap-1">
-          {NAV_ITEMS.map((item) => {
-            const active =
-              item.href === '/app' ? pathname === '/app' : pathname.startsWith(item.href)
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-lime/60 focus-visible:outline-none',
-                    active
-                      ? 'bg-lime text-forest'
-                      : 'text-ivory/70 hover:bg-ivory/10 hover:text-ivory',
-                  )}
-                >
-                  <item.icon className="size-4" aria-hidden="true" />
-                  {item.label}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
+      <nav aria-label="App navigation" className="flex-1 overflow-y-auto px-3 pb-2">
+        {NAV_GROUPS.map((group, groupIndex) => (
+          <div key={group.label} className={groupIndex === 0 ? '' : 'mt-5'}>
+            <p className="px-3 pb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ivory/40 uppercase">
+              {group.label}
+            </p>
+            <ul className="flex flex-col gap-0.5">
+              {group.items.map((item) => {
+                const active =
+                  item.href === '/app' ? pathname === '/app' : pathname.startsWith(item.href)
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-lime/60 focus-visible:outline-none',
+                        active
+                          ? 'bg-lime font-semibold text-forest'
+                          : 'text-ivory/70 hover:bg-ivory/10 hover:text-ivory',
+                      )}
+                    >
+                      <item.icon className="size-4" aria-hidden="true" />
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
       </nav>
 
       <div className="m-3 rounded-2xl bg-ivory/[0.06] p-3 ring-1 ring-ivory/10">
@@ -154,6 +179,13 @@ export function AppShell({
 
   return (
     <div className="min-h-svh bg-background lg:flex">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
+
       <aside className="sticky top-0 hidden h-svh w-64 shrink-0 lg:block">
         <SidebarContent
           householdName={householdName}
@@ -203,7 +235,7 @@ export function AppShell({
           </SheetContent>
         </Sheet>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
           {children}
         </main>
       </div>

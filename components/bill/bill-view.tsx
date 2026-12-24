@@ -698,7 +698,7 @@ export function BillView({ initial }: { initial: BillInitial }) {
           <ul className="flex flex-col gap-3">
             {estimates.map((estimate) => (
               <li key={estimate.id} className="rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5">
-                <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="tabular font-display text-xl font-semibold text-forest">
                       {formatPkr(estimate.total_amount, 2)}
@@ -709,25 +709,23 @@ export function BillView({ initial }: { initial: BillInitial }) {
                       {formatDate(estimate.billing_period_end)}
                       {estimate.tariff_label ? ` · ${estimate.tariff_label}` : ''}
                     </p>
+                    <p className="mt-0.5 text-xs text-subtle">
+                      Saved {formatDate(estimate.created_at)}
+                    </p>
                     {estimate.notes ? (
                       <p className="mt-1 text-xs text-subtle">Note: {estimate.notes}</p>
                     ) : null}
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs text-subtle">
-                      Saved {formatDate(estimate.created_at)}
-                    </span>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Delete estimate from ${formatDate(estimate.created_at)}`}
-                      onClick={() => setDeletingEstimate(estimate)}
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                    >
-                      <Trash2 className="size-3.5" aria-hidden="true" />
-                    </Button>
-                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Delete estimate from ${formatDate(estimate.created_at)}`}
+                    onClick={() => setDeletingEstimate(estimate)}
+                    className="shrink-0 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  >
+                    <Trash2 className="size-3.5" aria-hidden="true" />
+                  </Button>
                 </div>
 
                 {estimate.lines.length > 0 ? (
