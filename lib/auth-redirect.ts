@@ -28,8 +28,11 @@ export function authCallbackUrl(nextPath?: string): string {
   }
 }
 
+const PASSWORD_RECOVERY_PATH = '/auth/reset-password'
+
 export function safeNextPath(value: string | null | undefined, fallback = '/app'): string {
   if (!value || !value.startsWith('/') || value.startsWith('//')) return fallback
-  if (value.startsWith('/auth')) return fallback
+  const pathname = value.split('?')[0]
+  if (pathname.startsWith('/auth') && pathname !== PASSWORD_RECOVERY_PATH) return fallback
   return value
 }
