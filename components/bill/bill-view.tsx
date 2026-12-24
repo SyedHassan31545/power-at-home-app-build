@@ -201,11 +201,10 @@ export function BillView({ initial }: { initial: BillInitial }) {
   )
 
   const selection = useMemo(() => {
-    for (const plan of plans) {
-      const version = plan.versions.find((item) => item.id === versionId)
-      if (version) return { plan, version }
-    }
-    return null
+    const match = plans
+      .map((plan) => ({ plan, version: plan.versions.find((item) => item.id === versionId) }))
+      .find((entry) => entry.version !== undefined)
+    return match?.version ? { plan: match.plan, version: match.version } : null
   }, [plans, versionId])
 
   const applyVersion = (nextId: string, sourcePlans: TariffPlan[]) => {

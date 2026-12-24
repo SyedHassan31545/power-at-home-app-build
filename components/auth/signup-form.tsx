@@ -18,6 +18,9 @@ function signupErrorMessage(error: unknown): string {
   if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || status === 429) {
     return 'Too many attempts. Please wait a few minutes and try again.'
   }
+  if (code === 'email_address_not_authorized') {
+    return 'We could not send a confirmation link to this address yet. Please try again later or use a different email.'
+  }
   if (code === 'email_address_invalid' || code === 'validation_failed') {
     return 'Enter a valid email address.'
   }
