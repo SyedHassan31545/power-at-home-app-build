@@ -114,6 +114,7 @@ export async function getAppContext(): Promise<AppContext> {
 
 interface RateInfo {
   rate: number | null
+  projectedTotal: number | null
   hasBill: boolean
   hasTariff: boolean
 }
@@ -144,8 +145,13 @@ export async function resolveRateInfo(
   const hasTariff = plans.length > 0
 
   if (bill && numOf(bill.units) > 0) {
-    const rate = Math.round((numOf(bill.total_amount) / numOf(bill.units)) * 100) / 100
-    return { rate, hasBill: true, hasTariff }
+    const rawRate = numOf(bill.total_amount) / numOf(bill.units)
+    return {
+      rate: Math.round(rawRate * 100) / 100,
+      projectedTotal: monthlyUnits > 0 ? Math.round(monthlyUnits * rawRate) : null,
+      hasBill: true,
+      hasTariff,
+    }
   }
 
   if (hasTariff && monthlyUnits > 0) {
@@ -155,12 +161,17 @@ export async function resolveRateInfo(
     if (latestVersion) {
       const result = computeBillForVersion(latestVersion, monthlyUnits)
       if (result.valid && result.units > 0) {
-        return { rate: result.averageRate, hasBill: false, hasTariff }
+        return {
+          rate: result.averageRate,
+          projectedTotal: result.totalAmount,
+          hasBill: false,
+          hasTariff,
+        }
       }
     }
   }
 
-  return { rate: null, hasBill: Boolean(bill), hasTariff }
+  return { rate: null, projectedTotal: null, hasBill: Boolean(bill), hasTariff }
 }
 
 function monthKeys(today: string, count: number): string[] {
@@ -499,8 +510,7 @@ export async function getDashboardData(ctx: AppContext): Promise<DashboardData> 
     lastMonthLoggedKwh: Math.round(lastMonthLoggedKwh * 100) / 100,
     monthlyTrend,
     topAppliances,
-    projectedBill:
-      rateInfo.rate !== null ? Math.round(monthly * rateInfo.rate) : null,
+    projectedBill: rateInfo.projectedTotal,
     effectiveRate: rateInfo.rate,
     latestEstimate,
     latestSolar,
@@ -678,8 +688,7 @@ export async function getAnalyticsData(ctx: AppContext): Promise<AnalyticsData> 
     unitPreference: (profile?.preferred_units ?? 'kWh') as UnitPreference,
     totalMonthlyKwh: monthly,
     effectiveRate: rateInfo.rate,
-    projectedMonthlyBill:
-      rateInfo.rate !== null ? Math.round(monthly * rateInfo.rate) : null,
+    projectedMonthlyBill: rateInfo.projectedTotal,
     breakdown,
     categories,
     dailyTrend,

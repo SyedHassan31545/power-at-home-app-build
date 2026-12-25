@@ -125,7 +125,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        'flex flex-col gap-2 rounded-2xl p-4 ring-1 ring-forest/10',
+        'flex flex-col gap-2 rounded-2xl p-4 ring-1 ring-forest/10 sm:p-5',
         toneClass,
       )}
     >
@@ -137,7 +137,7 @@ export function StatCard({
           </span>
         ) : null}
       </div>
-      <p className="tabular font-display text-2xl leading-none font-semibold text-forest">
+      <p className="tabular font-display text-[1.65rem] leading-none font-semibold text-forest sm:text-3xl">
         {value}
         {unit ? (
           <span className="ml-1 text-sm font-medium text-subtle">{unit}</span>
@@ -184,16 +184,31 @@ export function SectionCard({
   )
 }
 
-export function ShareBar({ share, tone = 'primary' }: { share: number; tone?: 'primary' | 'lime' | 'forest' }) {
+export function ShareBar({
+  share,
+  tone = 'primary',
+  delay = 0,
+}: {
+  share: number
+  tone?: 'primary' | 'lime' | 'forest' | 'sky'
+  delay?: number
+}) {
   const width = Math.max(2, Math.min(100, share))
   const color = {
     primary: 'bg-primary',
     lime: 'bg-lime',
     forest: 'bg-forest',
+    sky: 'bg-chart-4',
   }[tone]
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
-      <div className={cn('h-full rounded-full', color)} style={{ width: `${width}%` }} />
+    <div
+      aria-hidden="true"
+      className="h-1.5 w-full overflow-hidden rounded-full bg-secondary"
+    >
+      <div
+        className={cn('bar-grow h-full rounded-full', color)}
+        style={{ width: `${width}%`, animationDelay: delay ? `${delay}ms` : undefined }}
+      />
     </div>
   )
 }

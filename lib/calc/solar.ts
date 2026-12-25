@@ -102,8 +102,8 @@ export function calculateSolar(input: SolarInput): SolarResult {
   if (generationPerKw.lte(0)) errors.push('Generation per kW must be greater than 0.')
   if (selfPct.lte(0) || selfPct.gt(100)) errors.push('Self-consumption must be above 0% and at most 100%.')
   if (installationCost.lt(0)) errors.push('Installation cost cannot be negative.')
-  if (degradation.lt(0) || degradation.gt(5)) errors.push('Degradation must be between 0 and 5% per year.')
-  if (inflation.lt(0) || inflation.gt(25)) errors.push('Tariff inflation must be between 0 and 25% per year.')
+  if (degradation.lt(0) || degradation.gt(0.05)) errors.push('Degradation must be between 0 and 5% per year.')
+  if (inflation.lt(0) || inflation.gt(0.25)) errors.push('Tariff inflation must be between 0 and 25% per year.')
 
   if (errors.length > 0) return invalid(input, errors)
 

@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react'
 import { UsageTrendChart } from '@/components/charts/usage-trend-chart'
+import { NumberTicker } from '@/components/motion/number-ticker'
 import {
   EmptyState,
   PageHeader,
@@ -64,6 +65,11 @@ export default async function DashboardPage() {
         ) / 10
       : null
 
+  const todayProgress =
+    data.dailyAverageKwh > 0
+      ? Math.min(100, Math.round((data.todayLoggedKwh / data.dailyAverageKwh) * 100))
+      : 0
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -111,7 +117,10 @@ export default async function DashboardPage() {
               Estimated monthly usage
             </p>
             <p className="tabular mt-3 font-display text-5xl leading-none font-semibold text-lime sm:text-6xl">
-              {formatNumber(data.totalMonthlyKwh, data.totalMonthlyKwh < 100 ? 1 : 0)}
+              <NumberTicker
+                value={data.totalMonthlyKwh}
+                decimals={data.totalMonthlyKwh < 100 ? 1 : 0}
+              />
               <span className="ml-2 text-xl font-medium text-ivory/65 sm:text-2xl">
                 {units === 'units' ? 'units' : 'kWh'}
               </span>
@@ -121,6 +130,23 @@ export default async function DashboardPage() {
                 ? `Built from ${data.applianceCount} appliance${data.applianceCount === 1 ? '' : 's'} and the daily hours you entered.`
                 : 'Add the appliances in your home to see what your month really costs.'}
             </p>
+            {data.applianceCount > 0 && data.dailyAverageKwh > 0 ? (
+              <div className="mt-5 max-w-sm">
+                <div className="flex items-baseline justify-between gap-3 text-xs text-ivory/65">
+                  <span>Logged today vs daily estimate</span>
+                  <span className="tabular text-ivory/90">
+                    {formatNumber(data.todayLoggedKwh, 2)} of{' '}
+                    {formatNumber(data.dailyAverageKwh, 2)} {unitLabel}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ivory/15">
+                  <div
+                    className="bar-grow h-full rounded-full bg-lime"
+                    style={{ width: `${Math.max(todayProgress, 2)}%`, animationDelay: '200ms' }}
+                  />
+                </div>
+              </div>
+            ) : null}
             {data.applianceCount === 0 ? (
               <Link
                 href="/app/appliances"
@@ -140,7 +166,11 @@ export default async function DashboardPage() {
                 Projected bill
               </dt>
               <dd className="tabular mt-1.5 font-display text-3xl font-semibold text-ivory">
-                {data.projectedBill !== null ? formatPkr(data.projectedBill) : 'Not priced yet'}
+                {data.projectedBill !== null ? (
+                  <NumberTicker value={data.projectedBill} prefix="Rs " duration={1100} />
+                ) : (
+                  'Not priced yet'
+                )}
               </dd>
               <p className="mt-1.5 text-xs leading-relaxed text-ivory/60">
                 {data.effectiveRate !== null && data.projectedBill !== null ? (
@@ -160,7 +190,7 @@ export default async function DashboardPage() {
                 Daily average
               </dt>
               <dd className="tabular mt-1.5 font-display text-2xl font-semibold text-ivory">
-                {formatNumber(data.dailyAverageKwh, 2)}
+                <NumberTicker value={data.dailyAverageKwh} decimals={2} />
                 <span className="ml-1 text-sm font-medium text-ivory/60">{unitLabel}</span>
               </dd>
             </div>
@@ -169,7 +199,7 @@ export default async function DashboardPage() {
                 Logged today
               </dt>
               <dd className="tabular mt-1.5 font-display text-2xl font-semibold text-ivory">
-                {formatNumber(data.todayLoggedKwh, 2)}
+                <NumberTicker value={data.todayLoggedKwh} decimals={2} />
                 <span className="ml-1 text-sm font-medium text-ivory/60">{unitLabel}</span>
               </dd>
             </div>
@@ -342,7 +372,11 @@ export default async function DashboardPage() {
                       <span className="ml-2 text-xs text-subtle">{appliance.share}%</span>
                     </span>
                   </div>
-                  <ShareBar share={appliance.share} tone={index === 0 ? 'primary' : 'forest'} />
+                  <ShareBar
+                    share={appliance.share}
+                    tone={index === 0 ? 'primary' : 'forest'}
+                    delay={index * 90}
+                  />
                   <p className="text-xs text-subtle">
                     {formatNumber(appliance.watts)} W × {appliance.quantity} ×{' '}
                     {formatNumber(appliance.dailyHours, 1)} h/day

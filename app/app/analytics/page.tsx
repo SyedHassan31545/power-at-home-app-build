@@ -120,7 +120,59 @@ export default async function AnalyticsPage() {
         description="Calculated from each appliance's wattage, quantity and daily hours over 30 days."
       >
         {data.breakdown.length > 0 ? (
-          <div className="overflow-x-auto">
+          <>
+            <ul className="flex flex-col gap-3 md:hidden">
+              {data.breakdown.map((item, index) => (
+                <li
+                  key={item.id}
+                  className="rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-medium text-forest">{item.name}</p>
+                      <p className="text-xs text-subtle">{item.categoryName}</p>
+                    </div>
+                    <p className="tabular shrink-0 font-medium text-forest">
+                      {formatKwh(item.monthlyKwh, units)}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex items-center gap-2">
+                    <ShareBar
+                      share={item.share}
+                      tone={index === 0 ? 'primary' : 'forest'}
+                      delay={index * 80}
+                    />
+                    <span className="tabular w-10 shrink-0 text-right text-xs text-subtle">
+                      {item.share}%
+                    </span>
+                  </div>
+                  <div className="mt-2.5 flex items-baseline justify-between gap-3 text-xs text-subtle">
+                    <span className="tabular">
+                      {formatNumber(item.watts)} W × {item.quantity} ×{' '}
+                      {formatNumber(item.dailyHours, 1)} h × 30
+                    </span>
+                    <span className="tabular shrink-0 font-medium text-forest">
+                      {data.effectiveRate !== null
+                        ? formatPkr(item.monthlyKwh * data.effectiveRate)
+                        : '—'}
+                    </span>
+                  </div>
+                </li>
+              ))}
+              <li className="flex items-baseline justify-between gap-3 rounded-2xl bg-mint px-4 py-3 text-sm font-semibold text-forest">
+                <span>Total estimate</span>
+                <span className="tabular text-right">
+                  {formatKwh(data.totalMonthlyKwh, units)}
+                  {data.projectedMonthlyBill !== null ? (
+                    <span className="ml-2 text-subtle">
+                      {formatPkr(data.projectedMonthlyBill)}
+                    </span>
+                  ) : null}
+                </span>
+              </li>
+            </ul>
+
+            <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs font-semibold tracking-wide text-subtle">
@@ -181,7 +233,8 @@ export default async function AnalyticsPage() {
                 </tr>
               </tfoot>
             </table>
-          </div>
+            </div>
+          </>
         ) : (
           <EmptyState
             icon={ChartNoAxesColumn}

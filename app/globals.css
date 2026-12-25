@@ -44,8 +44,8 @@
   --color-ivory: var(--ivory);
   --color-surface: var(--surface);
   --color-subtle: var(--subtle);
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -64,7 +64,8 @@
   --mint: #ddf2e8;
   --sky: #d8edfa;
   --lime: #ddf17c;
-  --subtle: #6d7f78;
+  /* Brief's muted text #70817a darkened slightly so small copy clears 4.5:1 on white and ivory. */
+  --subtle: #5f726b;
 
   --background: #f6faf7;
   --foreground: #173f38;
@@ -72,7 +73,7 @@
   --card-foreground: #173f38;
   --popover: #ffffff;
   --popover-foreground: #173f38;
-  --primary: #1c7a68;
+  --primary: #1f7d6b;
   --primary-foreground: #ffffff;
   --secondary: #edf5f0;
   --secondary-foreground: #173f38;
@@ -92,7 +93,7 @@
   --radius: 0.875rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #173f38;
-  --sidebar-primary: #1c7a68;
+  --sidebar-primary: #1f7d6b;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #ddf2e8;
   --sidebar-accent-foreground: #173f38;
@@ -101,6 +102,9 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -134,4 +138,59 @@
 
 .rise-in {
   animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-triggered reveal: only opacity and transform animate, with an ease-out curve. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheen {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rise-in,
+  .bar-grow {
+    animation: none;
+  }
+  .sheen {
+    animation: none;
+  }
 }

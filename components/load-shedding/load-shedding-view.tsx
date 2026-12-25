@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { CalendarClock, Clock, Lightbulb, Pencil, Plus, Trash2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -80,31 +80,68 @@ function SlotDialog({
   defaultDate: string
   onSubmit: (payload: SlotPayload) => Promise<void>
 }) {
-  const [title, setTitle] = useState('')
-  const [areaNote, setAreaNote] = useState('')
-  const [startsAt, setStartsAt] = useState('')
-  const [endsAt, setEndsAt] = useState('')
-  const [notes, setNotes] = useState('')
-  const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  useEffect(() => {
-    if (!open) return
-    setError(null)
-    if (slot) {
-      setTitle(slot.title)
-      setAreaNote(slot.area_note ?? '')
-      setStartsAt(isoToLocalInput(slot.starts_at))
-      setEndsAt(isoToLocalInput(slot.ends_at))
-      setNotes(slot.notes ?? '')
-    } else {
-      setTitle('Load shedding')
-      setAreaNote('')
-      setStartsAt(`${defaultDate}T18:00`)
-      setEndsAt(`${defaultDate}T19:00`)
-      setNotes('')
-    }
-  }, [open, slot, defaultDate])
+  const handleOpenChange = (next: boolean) => {
+    if (busy) return
+    if (!next) setBusy(false)
+    onOpenChange(next)
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      {open ? (
+        <SlotFormBody
+          slot={slot}
+          defaultDate={defaultDate}
+          onSubmit={onSubmit}
+          busy={busy}
+          onBusyChange={setBusy}
+          onClose={() => handleOpenChange(false)}
+        />
+      ) : null}
+    </Dialog>
+  )
+}
+
+function SlotFormBody({
+  slot,
+  defaultDate,
+  onSubmit,
+  busy,
+  onBusyChange,
+  onClose,
+}: {
+  slot: LoadSheddingSchedule | null
+  defaultDate: string
+  onSubmit: (payload: SlotPayload) => Promise<void>
+  busy: boolean
+  onBusyChange: (busy: boolean) => void
+  onClose: () => void
+}) {
+  const [initial] = useState(() =>
+    slot
+      ? {
+          title: slot.title,
+          areaNote: slot.area_note ?? '',
+          startsAt: isoToLocalInput(slot.starts_at),
+          endsAt: isoToLocalInput(slot.ends_at),
+          notes: slot.notes ?? '',
+        }
+      : {
+          title: 'Load shedding',
+          areaNote: '',
+          startsAt: `${defaultDate}T18:00`,
+          endsAt: `${defaultDate}T19:00`,
+          notes: '',
+        },
+  )
+  const [title, setTitle] = useState(initial.title)
+  const [areaNote, setAreaNote] = useState(initial.areaNote)
+  const [startsAt, setStartsAt] = useState(initial.startsAt)
+  const [endsAt, setEndsAt] = useState(initial.endsAt)
+  const [notes, setNotes] = useState(initial.notes)
+  const [error, setError] = useState<string | null>(null)
 
   const durationHint = (() => {
     const startIso = localInputToIso(startsAt)
@@ -132,7 +169,7 @@ function SlotDialog({
       setError('The end time must be after the start time.')
       return
     }
-    setBusy(true)
+    onBusyChange(true)
     try {
       await onSubmit({
         title: title.trim(),
@@ -141,17 +178,16 @@ function SlotDialog({
         ends_at: endIso,
         notes: notes.trim() || null,
       })
-      onOpenChange(false)
+      onClose()
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not save this slot.')
     } finally {
-      setBusy(false)
+      onBusyChange(false)
     }
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => { if (!busy) onOpenChange(next) }}>
-      <DialogContent className="sm:max-w-md">
+    <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{slot ? 'Edit load shedding slot' : 'Add a load shedding slot'}</DialogTitle>
           <DialogDescription>
@@ -218,7 +254,7 @@ function SlotDialog({
               type="button"
               variant="outline"
               className="h-9 rounded-xl"
-              onClick={() => onOpenChange(false)}
+              onClick={onClose}
               disabled={busy}
             >
               Cancel
@@ -228,8 +264,7 @@ function SlotDialog({
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
-    </Dialog>
+    </DialogContent>
   )
 }
 
@@ -243,7 +278,7 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
   const [deleting, setDeleting] = useState<LoadSheddingSchedule | null>(null)
 
   const today = todayInKarachi()
-  const nowMs = Date.now()
+  const nowMs = useMemo(() => Date.parse(initial.nowIso), [initial.nowIso])
 
   const refreshList = async () => {
     const rows = await apiRequest<Row[]>('/load-shedding')
