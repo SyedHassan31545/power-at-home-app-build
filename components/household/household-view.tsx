@@ -152,18 +152,29 @@ export function HouseholdView({ initial }: { initial: HouseholdInitial }) {
         description="Your household is the shared ledger. Invite family with the code below; everyone logs usage into the same place."
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard
           label="Active members"
           value={formatNumber(activeMembers.length)}
+          ticker={{ value: activeMembers.length }}
           icon={Users}
           tone="mint"
         />
-        <StatCard label="Appliances" value={formatNumber(counts.appliances)} />
-        <StatCard label="Bill estimates" value={formatNumber(counts.bills)} tone="sky" />
+        <StatCard
+          label="Appliances"
+          value={formatNumber(counts.appliances)}
+          ticker={{ value: counts.appliances }}
+        />
+        <StatCard
+          label="Bill estimates"
+          value={formatNumber(counts.bills)}
+          ticker={{ value: counts.bills }}
+          tone="sky"
+        />
         <StatCard
           label="Solar & outage records"
           value={formatNumber(counts.solar + counts.schedules)}
+          ticker={{ value: counts.solar + counts.schedules }}
           tone="lime"
         />
       </div>
@@ -174,7 +185,7 @@ export function HouseholdView({ initial }: { initial: HouseholdInitial }) {
           description="Share this code with a family member. They enter it when they join with a code after signing up."
         >
           <div className="flex flex-wrap items-center gap-3">
-            <code className="tabular rounded-xl bg-forest px-4 py-3 font-mono text-xl font-semibold tracking-[0.3em] text-lime">
+            <code className="tabular rounded-2xl bg-gradient-to-br from-forest to-forest-deep px-4 py-3 font-mono text-xl font-semibold tracking-[0.3em] text-lime shadow-[0_18px_36px_-22px_rgba(13,42,37,0.8)] ring-1 ring-lime/15">
               {household.invite_code}
             </code>
             <Button
@@ -202,9 +213,12 @@ export function HouseholdView({ initial }: { initial: HouseholdInitial }) {
           title="Members"
           description="People with access to this household ledger."
         >
-          <ul className="divide-y divide-border/70">
+          <ul className="stagger-children divide-y divide-border/70">
             {activeMembers.map((member) => (
-              <li key={member.user_id} className="flex items-center gap-3 py-3 first:pt-0">
+              <li
+                key={member.user_id}
+                className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition-colors duration-200 first:pt-1 last:pb-1 hover:bg-surface/60"
+              >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-mint font-display text-xs font-bold text-forest">
                   {initialsOf(member.full_name)}
                 </span>

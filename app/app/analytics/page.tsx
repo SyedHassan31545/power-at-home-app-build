@@ -11,6 +11,7 @@ import {
   DailyUsageChart,
 } from '@/components/charts/analytics-charts'
 import { UsageTrendChart } from '@/components/charts/usage-trend-chart'
+import { Reveal } from '@/components/motion/reveal'
 import {
   EmptyState,
   PageHeader,
@@ -49,10 +50,11 @@ export default async function AnalyticsPage() {
         description="Where your estimated units come from, how your logged usage tracks against them, and what to trim first."
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard
           label="Estimated monthly"
           value={formatNumber(data.totalMonthlyKwh, 1)}
+          ticker={{ value: data.totalMonthlyKwh, decimals: 1 }}
           unit={units === 'units' ? 'units' : 'kWh'}
           icon={ChartNoAxesColumn}
           tone="mint"
@@ -60,6 +62,11 @@ export default async function AnalyticsPage() {
         <StatCard
           label="Projected bill"
           value={data.projectedMonthlyBill !== null ? formatPkr(data.projectedMonthlyBill) : '—'}
+          ticker={
+            data.projectedMonthlyBill !== null
+              ? { value: data.projectedMonthlyBill, prefix: 'Rs ' }
+              : undefined
+          }
           hint={
             data.effectiveRate !== null
               ? `At Rs ${data.effectiveRate.toFixed(2)} per unit`
@@ -70,11 +77,17 @@ export default async function AnalyticsPage() {
         <StatCard
           label="Effective rate"
           value={data.effectiveRate !== null ? `Rs ${data.effectiveRate.toFixed(2)}` : '—'}
+          ticker={
+            data.effectiveRate !== null
+              ? { value: data.effectiveRate, decimals: 2, prefix: 'Rs ' }
+              : undefined
+          }
           hint="Average cost per unit including charges"
         />
         <StatCard
           label="Days logged (30)"
           value={`${data.loggedDaysLast30}`}
+          ticker={{ value: data.loggedDaysLast30 }}
           unit="/ 30"
           hint="Days with at least one usage log"
           tone="sky"
@@ -82,37 +95,42 @@ export default async function AnalyticsPage() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        <SectionCard
-          title="Daily logged usage"
-          description="The last 30 days of logged hours converted to kWh. The dashed line is your inventory estimate."
-          className="lg:col-span-2"
-        >
-          {data.loggedDaysLast30 > 0 ? (
-            <DailyUsageChart
-              data={data.dailyTrend}
-              estimatedDailyKwh={data.estimatedDailyKwh}
-            />
-          ) : (
-            <EmptyState
-              icon={Clock}
-              title="No usage logged in the last 30 days"
-              description="Log hours for your main appliances on the Appliances page and the daily chart will fill in."
-            />
-          )}
-        </SectionCard>
+        <Reveal className="h-full lg:col-span-2">
+          <SectionCard
+            title="Daily logged usage"
+            description="The last 30 days of logged hours converted to kWh. The dashed line is your inventory estimate."
+            className="h-full"
+          >
+            {data.loggedDaysLast30 > 0 ? (
+              <DailyUsageChart
+                data={data.dailyTrend}
+                estimatedDailyKwh={data.estimatedDailyKwh}
+              />
+            ) : (
+              <EmptyState
+                icon={Clock}
+                title="No usage logged in the last 30 days"
+                description="Log hours for your main appliances on the Appliances page and the daily chart will fill in."
+              />
+            )}
+          </SectionCard>
+        </Reveal>
 
-        <SectionCard
-          title="Category split"
-          description="Estimated monthly consumption by appliance category."
-        >
-          {data.categories.length > 0 ? (
-            <CategoryDonut data={data.categories} totalKwh={data.totalMonthlyKwh} />
-          ) : (
-            <p className="text-sm text-subtle">
-              Add appliances to see how your usage splits across categories.
-            </p>
-          )}
-        </SectionCard>
+        <Reveal delay={90} className="h-full">
+          <SectionCard
+            title="Category split"
+            description="Estimated monthly consumption by appliance category."
+            className="h-full"
+          >
+            {data.categories.length > 0 ? (
+              <CategoryDonut data={data.categories} totalKwh={data.totalMonthlyKwh} />
+            ) : (
+              <p className="text-sm text-subtle">
+                Add appliances to see how your usage splits across categories.
+              </p>
+            )}
+          </SectionCard>
+        </Reveal>
       </div>
 
       <SectionCard
@@ -185,7 +203,10 @@ export default async function AnalyticsPage() {
               </thead>
               <tbody>
                 {data.breakdown.map((item, index) => (
-                  <tr key={item.id} className="border-b border-border/60 last:border-0">
+                  <tr
+                    key={item.id}
+                    className="border-b border-border/60 transition-colors duration-200 last:border-0 hover:bg-surface/60"
+                  >
                     <td className="py-3 pr-4">
                       <p className="font-medium text-forest">{item.name}</p>
                       <p className="text-xs text-subtle">{item.categoryName}</p>
@@ -274,7 +295,7 @@ export default async function AnalyticsPage() {
               return (
                 <li
                   key={tip.id}
-                  className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                  className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface hover:ring-forest/10"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-primary ring-1 ring-forest/10">

@@ -268,10 +268,11 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard
           label="Appliances tracked"
           value={formatNumber(appliances.length)}
+          ticker={{ value: appliances.length }}
           icon={Plug}
           tone="mint"
           hint="Across your whole household"
@@ -279,18 +280,21 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
         <StatCard
           label="Estimated daily"
           value={formatNumber(totalDaily, 2)}
+          ticker={{ value: totalDaily, decimals: 2 }}
           unit="kWh"
           tone="sky"
         />
         <StatCard
           label="Estimated monthly"
           value={formatNumber(totalMonthly, 1)}
+          ticker={{ value: totalMonthly, decimals: 1 }}
           unit={unitPreference === 'units' ? 'units' : 'kWh'}
           tone="lime"
         />
         <StatCard
           label="Usage logs saved"
           value={formatNumber(entries.length)}
+          ticker={{ value: entries.length }}
           hint="Most recent 60 shown below"
         />
       </div>
@@ -313,11 +317,11 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
             }
           />
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="stagger-children grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {appliances.map((appliance) => (
               <li
                 key={appliance.id}
-                className="flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-forest/10"
+                className="flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-forest/10 shadow-[0_20px_44px_-38px_rgba(13,42,37,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:ring-forest/15 hover:shadow-[0_24px_48px_-30px_rgba(13,42,37,0.45)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">

@@ -115,7 +115,7 @@ export function SettingsView({
         description="Your profile, how units are labelled across the app, and your password."
       />
 
-      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+      <div className="stagger-children grid gap-5 lg:grid-cols-[1.15fr_1fr]">
         <SectionCard
           title="Profile"
           description="Shown to other members of your household."
@@ -178,7 +178,7 @@ export function SettingsView({
           </form>
         </SectionCard>
 
-        <div className="flex flex-col gap-5">
+        <div className="stagger-children flex flex-col gap-5">
           <SectionCard
             title="Account"
             description="The email you sign in with."

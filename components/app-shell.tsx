@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import {
   Calculator,
   ChartNoAxesColumn,
@@ -18,6 +19,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { BrandMark } from '@/components/shared/ui-bits'
+import { PageTransition } from '@/components/motion/page-transition'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 
@@ -62,12 +64,14 @@ function SidebarContent({
   userName,
   email,
   role,
+  scope,
   onNavigate,
 }: {
   householdName: string
   userName: string
   email: string
   role: string
+  scope: 'desktop' | 'mobile'
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
@@ -88,19 +92,37 @@ function SidebarContent({
   }
 
   return (
-    <div className="flex h-full flex-col bg-forest text-ivory">
-      <div className="flex items-center gap-2.5 px-5 pt-6 pb-5">
+    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-forest to-forest-deep text-ivory">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #f6faf7 1px, transparent 1px), linear-gradient(to bottom, #f6faf7 1px, transparent 1px)',
+          backgroundSize: '44px 44px',
+          maskImage: 'linear-gradient(to bottom, black, transparent 65%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black, transparent 65%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border border-lime/15"
+      />
+
+      <div className="relative flex items-center gap-3 px-5 pt-6 pb-5">
         <BrandMark />
         <div className="min-w-0">
-          <p className="truncate font-display text-sm font-semibold">Power at Home</p>
-          <p className="truncate text-xs text-ivory/55">{householdName}</p>
+          <p className="truncate font-display text-sm font-semibold tracking-tight">
+            Power at Home
+          </p>
+          <p className="truncate text-xs text-ivory/50">{householdName}</p>
         </div>
       </div>
 
-      <nav aria-label="App navigation" className="flex-1 overflow-y-auto px-3 pb-2">
+      <nav aria-label="App navigation" className="relative flex-1 overflow-y-auto px-3 pb-2">
         {NAV_GROUPS.map((group, groupIndex) => (
           <div key={group.label} className={groupIndex === 0 ? '' : 'mt-5'}>
-            <p className="px-3 pb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ivory/40 uppercase">
+            <p className="px-3 pb-1.5 text-[10px] font-semibold tracking-[0.18em] text-ivory/35 uppercase">
               {group.label}
             </p>
             <ul className="flex flex-col gap-0.5">
@@ -114,14 +136,28 @@ function SidebarContent({
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-lime/60 focus-visible:outline-none',
-                        active
-                          ? 'bg-lime font-semibold text-forest'
-                          : 'text-ivory/70 hover:bg-ivory/10 hover:text-ivory',
+                        'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-lime/60 focus-visible:outline-none',
+                        active ? 'text-forest' : 'text-ivory/65 hover:bg-ivory/[0.07] hover:text-ivory',
                       )}
                     >
-                      <item.icon className="size-4" aria-hidden="true" />
-                      {item.label}
+                      {active ? (
+                        <motion.span
+                          layoutId={`sidebar-active-${scope}`}
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute inset-0 rounded-xl bg-lime shadow-[0_14px_28px_-16px_rgba(221,241,124,0.9)]"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                      <item.icon
+                        className={cn(
+                          'relative size-4 transition-transform duration-200',
+                          active ? 'scale-110' : 'group-hover:scale-105',
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className={cn('relative', active ? 'font-semibold' : '')}>
+                        {item.label}
+                      </span>
                     </Link>
                   </li>
                 )
@@ -131,17 +167,17 @@ function SidebarContent({
         ))}
       </nav>
 
-      <div className="m-3 rounded-2xl bg-ivory/[0.06] p-3 ring-1 ring-ivory/10">
+      <div className="relative m-3 rounded-2xl bg-ivory/[0.06] p-3 ring-1 ring-ivory/10 backdrop-blur-sm">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-lime font-display text-xs font-bold text-forest">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-lime to-mint font-display text-xs font-bold text-forest">
             {initialsOf(userName)}
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-ivory">{userName}</p>
-            <p className="truncate text-xs text-ivory/55">{email}</p>
+            <p className="truncate text-xs text-ivory/50">{email}</p>
           </div>
         </div>
-        <div className="mt-2 flex items-center justify-between gap-2">
+        <div className="mt-2.5 flex items-center justify-between gap-2">
           <span className="rounded-full bg-ivory/10 px-2 py-0.5 text-[11px] font-medium text-ivory/70 capitalize">
             {role}
           </span>
@@ -192,27 +228,29 @@ export function AppShell({
           userName={userName}
           email={email}
           role={role}
+          scope="desktop"
         />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border/70 bg-background/90 px-4 backdrop-blur lg:hidden">
-          <div className="flex items-center gap-2.5">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border/70 bg-background/85 px-4 backdrop-blur-xl lg:hidden">
+          <div className="flex items-center gap-2">
             <Button
               type="button"
               variant="ghost"
               size="icon"
               aria-label="Open navigation"
               onClick={() => setMobileOpen(true)}
-              className="size-9"
+              className="size-9 rounded-xl"
             >
               <Menu className="size-5" aria-hidden="true" />
             </Button>
-            <span className="font-display text-sm font-semibold text-forest">
+            <BrandMark className="size-7 rounded-lg" />
+            <span className="font-display text-sm font-semibold tracking-tight text-forest">
               Power at Home
             </span>
           </div>
-          <span className="max-w-36 truncate text-xs text-subtle">{householdName}</span>
+          <span className="max-w-32 truncate text-xs text-subtle">{householdName}</span>
         </header>
 
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -230,13 +268,17 @@ export function AppShell({
               userName={userName}
               email={email}
               role={role}
+              scope="mobile"
               onNavigate={() => setMobileOpen(false)}
             />
           </SheetContent>
         </Sheet>
 
-        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
-          {children}
+        <main
+          id="main"
+          className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9"
+        >
+          <PageTransition>{children}</PageTransition>
         </main>
       </div>
     </div>

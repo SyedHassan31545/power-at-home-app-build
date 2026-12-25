@@ -12,6 +12,7 @@ import {
   WashingMachine,
   Zap,
 } from 'lucide-react'
+import { NumberTicker } from '@/components/motion/number-ticker'
 import { cn } from '@/lib/utils'
 
 const CATEGORY_ICONS: Record<string, ComponentType<{ className?: string }>> = {
@@ -42,7 +43,7 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex size-9 items-center justify-center rounded-xl bg-lime text-forest',
+        'inline-flex size-9 shrink-0 items-center justify-center rounded-[0.75rem] bg-gradient-to-br from-lime to-mint text-forest shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_20px_-12px_rgba(13,42,37,0.65)]',
         className,
       )}
     >
@@ -63,9 +64,15 @@ export function PageHeader({
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
-        <h1 className="text-2xl font-semibold text-balance sm:text-3xl">{title}</h1>
+        <span
+          aria-hidden="true"
+          className="mb-3.5 block h-1 w-10 rounded-full bg-gradient-to-r from-primary to-lime"
+        />
+        <h1 className="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-balance text-forest sm:text-[2.1rem]">
+          {title}
+        </h1>
         {description ? (
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
             {description}
           </p>
         ) : null}
@@ -88,7 +95,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/60 px-6 py-10 text-center">
-      <span className="flex size-11 items-center justify-center rounded-xl bg-mint text-primary">
+      <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-mint to-sky text-primary ring-1 ring-primary/10">
         <Icon className="size-5" aria-hidden="true" />
       </span>
       <div className="max-w-sm">
@@ -100,6 +107,13 @@ export function EmptyState({
   )
 }
 
+const STAT_TONES = {
+  plain: 'bg-card',
+  mint: 'bg-mint',
+  sky: 'bg-sky',
+  lime: 'bg-lime',
+} as const
+
 export function StatCard({
   label,
   value,
@@ -107,6 +121,8 @@ export function StatCard({
   hint,
   icon: Icon,
   tone = 'plain',
+  ticker,
+  className,
 }: {
   label: string
   value: string
@@ -114,31 +130,46 @@ export function StatCard({
   hint?: string
   icon?: ComponentType<{ className?: string }>
   tone?: 'plain' | 'mint' | 'sky' | 'lime'
+  /** When provided, the numeric value counts up and animates on change. */
+  ticker?: {
+    value: number
+    decimals?: number
+    prefix?: string
+    suffix?: string
+    duration?: number
+  }
+  className?: string
 }) {
-  const toneClass = {
-    plain: 'bg-card',
-    mint: 'bg-mint',
-    sky: 'bg-sky',
-    lime: 'bg-lime',
-  }[tone]
-
   return (
     <div
       className={cn(
-        'flex flex-col gap-2 rounded-2xl p-4 ring-1 ring-forest/10 sm:p-5',
-        toneClass,
+        'group relative flex flex-col gap-2.5 overflow-hidden rounded-2xl p-4 ring-1 ring-forest/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-30px_rgba(13,42,37,0.55)] sm:p-5',
+        STAT_TONES[tone],
+        className,
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-subtle">{label}</p>
+        <p className="text-[11px] font-semibold tracking-[0.12em] text-subtle uppercase">
+          {label}
+        </p>
         {Icon ? (
-          <span className="flex size-7 items-center justify-center rounded-lg bg-forest/8 text-forest">
-            <Icon className="size-3.5" aria-hidden="true" />
+          <span className="flex size-8 items-center justify-center rounded-xl bg-forest/8 text-forest transition-transform duration-300 group-hover:scale-105">
+            <Icon className="size-4" aria-hidden="true" />
           </span>
         ) : null}
       </div>
-      <p className="tabular font-display text-[1.65rem] leading-none font-semibold text-forest sm:text-3xl">
-        {value}
+      <p className="tabular font-display text-[1.7rem] leading-none font-semibold text-forest sm:text-[1.9rem]">
+        {ticker ? (
+          <NumberTicker
+            value={ticker.value}
+            decimals={ticker.decimals}
+            prefix={ticker.prefix}
+            suffix={ticker.suffix}
+            duration={ticker.duration ?? 1000}
+          />
+        ) : (
+          value
+        )}
         {unit ? (
           <span className="ml-1 text-sm font-medium text-subtle">{unit}</span>
         ) : null}
@@ -164,15 +195,17 @@ export function SectionCard({
   return (
     <section
       className={cn(
-        'flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-forest/10',
+        'relative flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-forest/10 shadow-[0_22px_50px_-42px_rgba(13,42,37,0.55)] transition-shadow duration-300 hover:shadow-[0_26px_54px_-38px_rgba(13,42,37,0.5)] sm:p-6',
         className,
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-forest">{title}</h2>
+          <h2 className="font-display text-base font-semibold tracking-[-0.01em] text-forest">
+            {title}
+          </h2>
           {description ? (
-            <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
           ) : null}
@@ -195,7 +228,7 @@ export function ShareBar({
 }) {
   const width = Math.max(2, Math.min(100, share))
   const color = {
-    primary: 'bg-primary',
+    primary: 'bg-gradient-to-r from-primary to-teal',
     lime: 'bg-lime',
     forest: 'bg-forest',
     sky: 'bg-chart-4',
@@ -203,7 +236,7 @@ export function ShareBar({
   return (
     <div
       aria-hidden="true"
-      className="h-1.5 w-full overflow-hidden rounded-full bg-secondary"
+      className="h-2 w-full overflow-hidden rounded-full bg-forest/[0.07]"
     >
       <div
         className={cn('bar-grow h-full rounded-full', color)}

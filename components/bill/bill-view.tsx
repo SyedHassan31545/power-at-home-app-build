@@ -17,6 +17,7 @@ import type {
   TariffVersion,
   UnitPreference,
 } from '@/lib/types'
+import { AnimatedNumber } from '@/components/motion/animated-number'
 import { ConfirmDialog } from '@/components/shared/confirm-dialog'
 import { FormField, inputBaseClass } from '@/components/shared/form-field'
 import { SelectField } from '@/components/shared/select-field'
@@ -359,22 +360,29 @@ export function BillView({ initial }: { initial: BillInitial }) {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard
           label="Tariff plans"
           value={formatNumber(plans.length)}
+          ticker={{ value: plans.length }}
           icon={ReceiptText}
           tone="mint"
-          hint={`${plans.reduce((sum, plan) => sum + plan.versions.length, 0)} versions saved`}
+          hint={`${plans.reduce((sum, plan) => sum + plan.versions.length, 0)} version${plans.reduce((sum, plan) => sum + plan.versions.length, 0) === 1 ? '' : 's'} saved`}
         />
         <StatCard
           label="Saved estimates"
           value={formatNumber(estimates.length)}
+          ticker={{ value: estimates.length }}
           tone="sky"
         />
         <StatCard
           label="Latest estimate"
           value={latestEstimate ? formatPkr(latestEstimate.total_amount) : '—'}
+          ticker={
+            latestEstimate
+              ? { value: latestEstimate.total_amount, prefix: 'Rs ' }
+              : undefined
+          }
           hint={
             latestEstimate
               ? `${formatNumber(latestEstimate.units)} units · ${formatDate(latestEstimate.created_at)}`
@@ -385,6 +393,11 @@ export function BillView({ initial }: { initial: BillInitial }) {
         <StatCard
           label="Average saved rate"
           value={averageSavedRate !== null ? `Rs ${averageSavedRate.toFixed(2)}` : '—'}
+          ticker={
+            averageSavedRate !== null
+              ? { value: averageSavedRate, decimals: 2, prefix: 'Rs ' }
+              : undefined
+          }
           hint="Per unit across saved estimates"
         />
       </div>
@@ -598,7 +611,7 @@ export function BillView({ initial }: { initial: BillInitial }) {
             </div>
           </SectionCard>
 
-          <div className="flex flex-col gap-4 rounded-2xl bg-forest p-5 text-ivory sm:p-6">
+          <div className="grain relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-forest to-forest-deep p-5 text-ivory shadow-[0_30px_60px_-36px_rgba(13,42,37,0.7)] sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-semibold tracking-[0.16em] text-ivory/55 uppercase">
                 Estimated bill
@@ -610,12 +623,44 @@ export function BillView({ initial }: { initial: BillInitial }) {
               <>
                 <div>
                   <p className="tabular font-display text-4xl leading-none font-semibold text-lime">
-                    {formatPkr(preview.result.totalAmount, 2)}
+                    <AnimatedNumber
+                      value={preview.result.totalAmount}
+                      decimals={2}
+                      prefix="Rs "
+                      duration={1000}
+                    />
                   </p>
                   <p className="mt-2 text-xs text-ivory/60">
                     {formatKwh(preview.result.units, 'kWh', 2)} · average{' '}
                     {formatPkr(preview.result.averageRate, 2)} per unit
                   </p>
+                  {preview.result.totalAmount > 0 ? (
+                    <div
+                      aria-hidden="true"
+                      className="mt-3 flex h-1.5 w-full gap-1 overflow-hidden rounded-full"
+                    >
+                      {[
+                        { value: preview.result.energyCharges, color: 'bg-lime' },
+                        { value: preview.result.fixedCharges, color: 'bg-mint' },
+                        { value: preview.result.perUnitCharges, color: 'bg-chart-4' },
+                        { value: preview.result.percentCharges, color: 'bg-teal' },
+                      ]
+                        .filter((part) => part.value > 0)
+                        .map((part, index) => (
+                          <span
+                            key={index}
+                            className={`bar-grow h-full rounded-full ${part.color}`}
+                            style={{
+                              width: `${Math.max(
+                                (part.value / preview.result.totalAmount) * 100,
+                                1.5,
+                              )}%`,
+                              animationDelay: `${150 + index * 80}ms`,
+                            }}
+                          />
+                        ))}
+                    </div>
+                  ) : null}
                 </div>
 
                 <dl className="divide-y divide-ivory/10 text-sm">
