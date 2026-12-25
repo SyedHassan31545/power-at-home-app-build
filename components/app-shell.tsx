@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { BrandMark } from '@/components/shared/ui-bits'
 import { PageTransition } from '@/components/motion/page-transition'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 
@@ -109,14 +110,17 @@ function SidebarContent({
         className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full border border-lime/15"
       />
 
-      <div className="relative flex items-center gap-3 px-5 pt-6 pb-5">
-        <BrandMark />
-        <div className="min-w-0">
-          <p className="truncate font-display text-sm font-semibold tracking-tight">
-            Power at Home
-          </p>
-          <p className="truncate text-xs text-ivory/50">{householdName}</p>
+      <div className="relative flex items-center justify-between gap-3 px-5 pt-6 pb-5">
+        <div className="flex min-w-0 items-center gap-3">
+          <BrandMark />
+          <div className="min-w-0">
+            <p className="truncate font-display text-sm font-semibold tracking-tight">
+              Power at Home
+            </p>
+            <p className="truncate text-xs text-ivory/50">{householdName}</p>
+          </div>
         </div>
+        <ThemeToggle tone="onDark" />
       </div>
 
       <nav aria-label="App navigation" className="relative flex-1 overflow-y-auto px-3 pb-2">
@@ -169,7 +173,7 @@ function SidebarContent({
 
       <div className="relative m-3 rounded-2xl bg-ivory/[0.06] p-3 ring-1 ring-ivory/10 backdrop-blur-sm">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-lime to-mint font-display text-xs font-bold text-forest">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-lime to-brand-mint font-display text-xs font-bold text-forest">
             {initialsOf(userName)}
           </span>
           <div className="min-w-0 flex-1">
@@ -246,11 +250,14 @@ export function AppShell({
               <Menu className="size-5" aria-hidden="true" />
             </Button>
             <BrandMark className="size-7 rounded-lg" />
-            <span className="font-display text-sm font-semibold tracking-tight text-forest">
+            <span className="font-display text-sm font-semibold tracking-tight text-foreground">
               Power at Home
             </span>
           </div>
-          <span className="max-w-32 truncate text-xs text-subtle">{householdName}</span>
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="max-w-28 truncate text-xs text-subtle">{householdName}</span>
+            <ThemeToggle />
+          </div>
         </header>
 
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>

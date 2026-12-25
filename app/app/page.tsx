@@ -38,9 +38,9 @@ const ACTIVITY_ICONS = {
 
 const ACTIVITY_TONES = {
   usage: 'bg-mint text-primary',
-  bill: 'bg-sky text-forest',
+  bill: 'bg-sky text-foreground',
   solar: 'bg-lime text-forest',
-  schedule: 'bg-surface text-forest',
+  schedule: 'bg-surface text-foreground',
 } as const
 
 export default async function DashboardPage() {
@@ -283,7 +283,7 @@ export default async function DashboardPage() {
                   Logged
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-0.5 w-4 border-t-2 border-dashed border-forest" />
+                  <span className="h-0.5 w-4 border-t-2 border-dashed border-chart-2" />
                   Estimated
                 </span>
               </div>
@@ -314,18 +314,18 @@ export default async function DashboardPage() {
                     className={
                       outageActive
                         ? 'inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[11px] font-semibold text-forest'
-                        : 'inline-flex items-center gap-1.5 rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-forest'
+                        : 'inline-flex items-center gap-1.5 rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-foreground'
                     }
                   >
                     {outageActive ? (
                       <span className="relative flex size-1.5">
-                        <span className="pulse-ring absolute inline-flex size-full rounded-full bg-forest opacity-60" />
-                        <span className="relative inline-flex size-1.5 rounded-full bg-forest" />
+                        <span className="pulse-ring absolute inline-flex size-full rounded-full bg-current opacity-60" />
+                        <span className="relative inline-flex size-1.5 rounded-full bg-current" />
                       </span>
                     ) : null}
                     {outageActive ? 'Happening now' : 'Upcoming'}
                   </span>
-                  <p className="mt-2.5 font-display text-lg font-semibold text-forest">
+                  <p className="mt-2.5 font-display text-lg font-semibold text-foreground">
                     {nextOutage.title}
                   </p>
                   {nextOutage.areaNote ? (
@@ -336,7 +336,7 @@ export default async function DashboardPage() {
                   <div className="flex items-center gap-2.5">
                     <CalendarClock className="size-4 text-primary" aria-hidden="true" />
                     <dt className="sr-only">Date</dt>
-                    <dd className="text-forest">
+                    <dd className="text-foreground">
                       {outageActive
                         ? 'Today'
                         : outageToday
@@ -347,7 +347,7 @@ export default async function DashboardPage() {
                   <div className="flex items-center gap-2.5">
                     <Clock className="size-4 text-primary" aria-hidden="true" />
                     <dt className="sr-only">Time</dt>
-                    <dd className="tabular text-forest">
+                    <dd className="tabular text-foreground">
                       {outageActive
                         ? `Until ${formatTime(nextOutage.endsAt)}`
                         : `${formatTime(nextOutage.startsAt)} – ${formatTime(nextOutage.endsAt)}`}
@@ -407,9 +407,9 @@ export default async function DashboardPage() {
                         <span className="tabular text-xs font-semibold text-subtle">
                           0{index + 1}
                         </span>
-                        <span className="font-medium text-forest">{appliance.name}</span>
+                        <span className="font-medium text-foreground">{appliance.name}</span>
                       </span>
-                      <span className="tabular text-sm text-forest">
+                      <span className="tabular text-sm text-foreground">
                         {formatKwh(appliance.monthlyKwh, units)}
                         <span className="ml-2 text-xs text-subtle">{appliance.share}%</span>
                       </span>
@@ -459,7 +459,7 @@ export default async function DashboardPage() {
             >
               {data.latestEstimate ? (
                 <div>
-                  <p className="tabular font-display text-2xl font-semibold text-forest">
+                  <p className="tabular font-display text-2xl font-semibold text-foreground">
                     {formatPkr(data.latestEstimate.totalAmount)}
                   </p>
                   <p className="mt-1 text-sm text-subtle">
@@ -497,13 +497,13 @@ export default async function DashboardPage() {
                 <dl className="grid grid-cols-2 gap-3 text-sm">
                   <div>
                     <dt className="text-xs text-subtle">System size</dt>
-                    <dd className="tabular mt-0.5 font-display text-lg font-semibold text-forest">
+                    <dd className="tabular mt-0.5 font-display text-lg font-semibold text-foreground">
                       {formatNumber(data.latestSolar.systemKw, 1)} kW
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-subtle">Payback</dt>
-                    <dd className="tabular mt-0.5 font-display text-lg font-semibold text-forest">
+                    <dd className="tabular mt-0.5 font-display text-lg font-semibold text-foreground">
                       {data.latestSolar.paybackYears !== null
                         ? `${formatNumber(data.latestSolar.paybackYears, 1)} yrs`
                         : '—'}
@@ -511,7 +511,7 @@ export default async function DashboardPage() {
                   </div>
                   <div className="col-span-2">
                     <dt className="text-xs text-subtle">Estimated annual bill offset</dt>
-                    <dd className="tabular mt-0.5 text-sm font-medium text-forest">
+                    <dd className="tabular mt-0.5 text-sm font-medium text-foreground">
                       {formatPkr(data.latestSolar.annualSavings)}
                     </dd>
                   </div>
@@ -547,7 +547,7 @@ export default async function DashboardPage() {
                       <Icon className="size-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-forest">{item.title}</p>
+                      <p className="truncate text-sm font-medium text-foreground">{item.title}</p>
                       <p className="truncate text-xs text-subtle">{item.detail}</p>
                     </div>
                     <span className="shrink-0 text-xs whitespace-nowrap text-subtle">

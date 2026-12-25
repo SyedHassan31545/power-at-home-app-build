@@ -36,7 +36,7 @@ const SAMPLE_APPLIANCES: SampleAppliance[] = [
     watts: 150,
     hours: 24,
     icon: Refrigerator,
-    bar: 'bg-forest',
+    bar: 'bg-chart-2',
   },
   {
     id: 'fans',
@@ -110,12 +110,12 @@ export function HeroDemo() {
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-subtle uppercase">
                   Estimated monthly usage
                 </p>
-                <p className="tabular mt-1.5 font-display text-4xl leading-none font-semibold text-forest sm:text-[2.6rem]">
+                <p className="tabular mt-1.5 font-display text-4xl leading-none font-semibold text-foreground sm:text-[2.6rem]">
                   <AnimatedNumber value={totalKwh} duration={1100} />
                   <span className="ml-1.5 text-base font-medium text-subtle">kWh</span>
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-forest ring-1 ring-primary/15">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-foreground ring-1 ring-primary/15">
                 <span className="relative flex size-1.5">
                   <span className="pulse-ring absolute inline-flex size-full rounded-full bg-primary opacity-70" />
                   <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
@@ -182,7 +182,7 @@ export function HeroDemo() {
                         <span
                           className={cn(
                             'block truncate text-sm font-medium transition-colors duration-300',
-                            on ? 'text-forest' : 'text-subtle',
+                            on ? 'text-foreground' : 'text-subtle',
                           )}
                         >
                           {appliance.name}
@@ -192,7 +192,7 @@ export function HeroDemo() {
                       <span
                         className={cn(
                           'tabular shrink-0 text-right text-xs font-semibold transition-opacity duration-300',
-                          on ? 'text-forest opacity-100' : 'text-subtle opacity-50',
+                          on ? 'text-foreground opacity-100' : 'text-subtle opacity-50',
                         )}
                       >
                         {kwh.toLocaleString('en-US')} kWh

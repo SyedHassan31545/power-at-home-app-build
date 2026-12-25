@@ -47,7 +47,7 @@ export function AssumptionsSection() {
               <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
                 Straight answers
               </p>
-              <h2 className="mt-3 font-display text-3xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-forest sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-4xl">
                 <SplitText text="What every estimate assumes" />
               </h2>
               <p className="mt-4 text-base leading-relaxed text-subtle">
@@ -75,11 +75,11 @@ export function AssumptionsSection() {
             {ITEMS.map((item, index) => (
               <Reveal key={item.title} delay={(index % 2) * 70}>
                 <li className="flex gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card text-primary ring-1 ring-forest/10">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card text-primary ring-1 ring-foreground/10">
                     <item.icon className="size-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-display text-base font-semibold text-forest">
+                    <h3 className="font-display text-base font-semibold text-foreground">
                       {item.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-subtle">{item.body}</p>

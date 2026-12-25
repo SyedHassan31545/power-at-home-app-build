@@ -43,7 +43,7 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex size-9 shrink-0 items-center justify-center rounded-[0.75rem] bg-gradient-to-br from-lime to-mint text-forest shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_20px_-12px_rgba(13,42,37,0.65)]',
+        'inline-flex size-9 shrink-0 items-center justify-center rounded-[0.75rem] bg-gradient-to-br from-brand-lime to-brand-mint text-forest shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_20px_-12px_rgba(13,42,37,0.65)]',
         className,
       )}
     >
@@ -68,7 +68,7 @@ export function PageHeader({
           aria-hidden="true"
           className="mb-3.5 block h-1 w-10 rounded-full bg-gradient-to-r from-primary to-lime"
         />
-        <h1 className="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-balance text-forest sm:text-[2.1rem]">
+        <h1 className="text-[1.7rem] leading-tight font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-[2.1rem]">
           {title}
         </h1>
         {description ? (
@@ -108,10 +108,31 @@ export function EmptyState({
 }
 
 const STAT_TONES = {
-  plain: 'bg-card',
-  mint: 'bg-mint',
-  sky: 'bg-sky',
-  lime: 'bg-lime',
+  plain: {
+    surface: 'bg-card',
+    ink: 'text-foreground',
+    muted: 'text-subtle',
+    icon: 'bg-foreground/8 text-foreground',
+  },
+  mint: {
+    surface: 'bg-mint',
+    ink: 'text-foreground',
+    muted: 'text-subtle',
+    icon: 'bg-foreground/8 text-foreground',
+  },
+  sky: {
+    surface: 'bg-sky',
+    ink: 'text-foreground',
+    muted: 'text-subtle',
+    icon: 'bg-foreground/8 text-foreground',
+  },
+  // Lime stays a bright accent in both themes, so it keeps dark forest ink.
+  lime: {
+    surface: 'bg-lime',
+    ink: 'text-forest',
+    muted: 'text-forest/75',
+    icon: 'bg-forest/10 text-forest',
+  },
 } as const
 
 export function StatCard({
@@ -140,25 +161,42 @@ export function StatCard({
   }
   className?: string
 }) {
+  const toneStyles = STAT_TONES[tone]
+
   return (
     <div
       className={cn(
-        'group relative flex flex-col gap-2.5 overflow-hidden rounded-2xl p-4 ring-1 ring-forest/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-30px_rgba(13,42,37,0.55)] sm:p-5',
-        STAT_TONES[tone],
+        'group relative flex flex-col gap-2.5 overflow-hidden rounded-2xl p-4 ring-1 ring-foreground/10 shadow-[inset_0_1px_0_var(--card-highlight)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-30px_rgba(13,42,37,0.55)] sm:p-5',
+        toneStyles.surface,
         className,
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-semibold tracking-[0.12em] text-subtle uppercase">
+        <p
+          className={cn(
+            'text-[11px] font-semibold tracking-[0.12em] uppercase',
+            toneStyles.muted,
+          )}
+        >
           {label}
         </p>
         {Icon ? (
-          <span className="flex size-8 items-center justify-center rounded-xl bg-forest/8 text-forest transition-transform duration-300 group-hover:scale-105">
+          <span
+            className={cn(
+              'flex size-8 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105',
+              toneStyles.icon,
+            )}
+          >
             <Icon className="size-4" aria-hidden="true" />
           </span>
         ) : null}
       </div>
-      <p className="tabular font-display text-[1.7rem] leading-none font-semibold text-forest sm:text-[1.9rem]">
+      <p
+        className={cn(
+          'tabular font-display text-[1.7rem] leading-none font-semibold sm:text-[1.9rem]',
+          toneStyles.ink,
+        )}
+      >
         {ticker ? (
           <NumberTicker
             value={ticker.value}
@@ -171,10 +209,12 @@ export function StatCard({
           value
         )}
         {unit ? (
-          <span className="ml-1 text-sm font-medium text-subtle">{unit}</span>
+          <span className={cn('ml-1 text-sm font-medium', toneStyles.muted)}>{unit}</span>
         ) : null}
       </p>
-      {hint ? <p className="text-xs leading-relaxed text-subtle">{hint}</p> : null}
+      {hint ? (
+        <p className={cn('text-xs leading-relaxed', toneStyles.muted)}>{hint}</p>
+      ) : null}
     </div>
   )
 }
@@ -195,13 +235,13 @@ export function SectionCard({
   return (
     <section
       className={cn(
-        'relative flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-forest/10 shadow-[0_22px_50px_-42px_rgba(13,42,37,0.55)] transition-shadow duration-300 hover:shadow-[0_26px_54px_-38px_rgba(13,42,37,0.5)] sm:p-6',
+        'relative flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-foreground/10 shadow-[0_22px_50px_-42px_rgba(13,42,37,0.55)] transition-shadow duration-300 hover:shadow-[0_26px_54px_-38px_rgba(13,42,37,0.5)] sm:p-6',
         className,
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-base font-semibold tracking-[-0.01em] text-forest">
+          <h2 className="font-display text-base font-semibold tracking-[-0.01em] text-foreground">
             {title}
           </h2>
           {description ? (
@@ -230,13 +270,13 @@ export function ShareBar({
   const color = {
     primary: 'bg-gradient-to-r from-primary to-teal',
     lime: 'bg-lime',
-    forest: 'bg-forest',
+    forest: 'bg-chart-2',
     sky: 'bg-chart-4',
   }[tone]
   return (
     <div
       aria-hidden="true"
-      className="h-2 w-full overflow-hidden rounded-full bg-forest/[0.07]"
+      className="h-2 w-full overflow-hidden rounded-full bg-foreground/[0.07]"
     >
       <div
         className={cn('bar-grow h-full rounded-full', color)}

@@ -45,6 +45,10 @@
   --color-ivory: var(--ivory);
   --color-surface: var(--surface);
   --color-subtle: var(--subtle);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-sky: var(--brand-sky);
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) * 0.6);
@@ -66,6 +70,10 @@
   --mint: #ddf2e8;
   --sky: #d8edfa;
   --lime: #ddf17c;
+  /* Fixed brand tints for artwork that should stay bright on dark panels in both themes. */
+  --brand-lime: #ddf17c;
+  --brand-mint: #ddf2e8;
+  --brand-sky: #d8edfa;
   /* Brief's muted text #70817a darkened slightly so small copy clears 4.5:1 on white and ivory. */
   --subtle: #5f726b;
 
@@ -77,6 +85,10 @@
   --popover-foreground: #173f38;
   --primary: #1f7d6b;
   --primary-foreground: #ffffff;
+  --primary-hover: #173f38;
+  --grid-line: rgba(23, 63, 56, 0.07);
+  --grid-dot: #173f38;
+  --card-highlight: rgba(255, 255, 255, 0.5);
   --secondary: #edf5f0;
   --secondary-foreground: #173f38;
   --muted: #edf5f0;
@@ -101,6 +113,77 @@
   --sidebar-accent-foreground: #173f38;
   --sidebar-border: #d5e4dc;
   --sidebar-ring: #238c78;
+}
+
+/*
+ * Dark theme: a designed low-glare forest night, not an inversion.
+ * Brand panels (forest/ivory) and lime accents keep their fixed identity;
+ * surfaces, text and tinted cards are re-tuned for contrast on dark ground.
+ */
+.dark {
+  color-scheme: dark;
+
+  /* Brand anchors that stay constant so dark panels keep working */
+  --ivory: #f6faf7;
+  --forest: #173f38;
+  --forest-deep: #0d2a25;
+  --brand-lime: #ddf17c;
+  --brand-mint: #ddf2e8;
+  --brand-sky: #d8edfa;
+  --lime: #ddf17c;
+
+  /* Surfaces */
+  --background: #101b18;
+  --foreground: #f2f7f4;
+  --card: #1c302a;
+  --card-foreground: #f2f7f4;
+  --popover: #213a32;
+  --popover-foreground: #f2f7f4;
+  --secondary: #172622;
+  --secondary-foreground: #f2f7f4;
+  --muted: #172622;
+  --muted-foreground: #a5b8ae;
+  --accent: #243b34;
+  --accent-foreground: #f2f7f4;
+  --surface: #172622;
+  --subtle: #a5b8ae;
+
+  /* Actions and states */
+  --primary: #55bfa4;
+  --primary-foreground: #08201a;
+  --primary-hover: #7ad3bb;
+  --destructive: #ff8f85;
+  --destructive-foreground: #1b0a08;
+  --border: #30483f;
+  --input: #3a554b;
+  --ring: #55bfa4;
+
+  /* Tinted accent surfaces (readable with light text) */
+  --teal: #7fd6bd;
+  --mint: #1b352d;
+  --sky: #16303d;
+
+  /* Data visualisation */
+  --chart-1: #55bfa4;
+  --chart-2: #a9e6cc;
+  --chart-3: #d6e86b;
+  --chart-4: #8cc9ec;
+  --chart-5: #8ba59b;
+
+  /* Sidebar */
+  --sidebar: #14231f;
+  --sidebar-foreground: #f2f7f4;
+  --sidebar-primary: #55bfa4;
+  --sidebar-primary-foreground: #08201a;
+  --sidebar-accent: #243b34;
+  --sidebar-accent-foreground: #f2f7f4;
+  --sidebar-border: #30483f;
+  --sidebar-ring: #55bfa4;
+
+  /* Decorative helpers */
+  --grid-line: rgba(242, 247, 244, 0.06);
+  --grid-dot: rgba(242, 247, 244, 0.22);
+  --card-highlight: rgba(255, 255, 255, 0.06);
 }
 
 @layer base {
@@ -168,15 +251,39 @@ html.lenis body {
 }
 
 .dot-grid {
-  background-image: radial-gradient(circle, var(--forest) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .line-grid {
   background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Ink-coloured grid for use on bright surfaces such as the lime CTA card. */
+.line-grid-ink {
+  background-image:
     linear-gradient(to right, rgba(23, 63, 56, 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(23, 63, 56, 0.07) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+/* ---------- Theme change motion ---------- */
+
+/* Colours ease between themes; opt out for people who prefer reduced motion.
+   Kept in the base layer so Tailwind's own transition utilities still win. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+      transition-property: background-color, border-color, color, fill, stroke, outline-color;
+      transition-duration: 240ms;
+      transition-timing-function: ease;
+    }
+  }
 }
 
 /* ---------- Split headline reveal ---------- */

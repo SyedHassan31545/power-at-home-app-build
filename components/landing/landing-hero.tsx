@@ -48,7 +48,7 @@ export function LandingHero({
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 pt-12 pb-16 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12 lg:pt-20 lg:pb-24">
         <div className="min-w-0">
           <motion.div {...enter(0.05)}>
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-mint/80 px-3.5 py-1.5 text-xs font-semibold text-forest backdrop-blur">
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-mint/80 px-3.5 py-1.5 text-xs font-semibold text-foreground backdrop-blur">
               <span className="relative flex size-2">
                 <span className="pulse-ring absolute inline-flex size-full rounded-full bg-primary opacity-70" />
                 <span className="relative inline-flex size-2 rounded-full bg-primary" />
@@ -57,7 +57,7 @@ export function LandingHero({
             </p>
           </motion.div>
 
-          <h1 className="mt-6 font-display text-[2.3rem] leading-[0.98] font-semibold tracking-[-0.035em] text-forest min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.15rem]">
+          <h1 className="mt-6 font-display text-[2.3rem] leading-[0.98] font-semibold tracking-[-0.035em] text-foreground min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.15rem]">
             <span className="block">
               <SplitText text="Know every unit." trigger="mount" delay={80} />
             </span>
@@ -79,7 +79,7 @@ export function LandingHero({
             <Magnetic>
               <Link
                 href={primaryHref}
-                className="group/hero-cta inline-flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_18px_38px_-16px_rgba(31,125,107,0.9)] transition-all duration-200 hover:bg-forest active:translate-y-px focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="group/hero-cta inline-flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_18px_38px_-16px_rgba(31,125,107,0.9)] transition-all duration-200 hover:bg-primary-hover active:translate-y-px focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 {primaryLabel}
                 <span className="flex size-6 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover/hero-cta:translate-x-0.5">
@@ -89,7 +89,7 @@ export function LandingHero({
             </Magnetic>
             <a
               href="#how-it-works"
-              className="group/hero-secondary inline-flex h-12 items-center justify-center gap-2 rounded-full border border-forest/12 bg-card/70 px-5 text-sm font-semibold text-forest backdrop-blur transition-all duration-200 hover:border-primary/30 hover:bg-card active:translate-y-px focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="group/hero-secondary inline-flex h-12 items-center justify-center gap-2 rounded-full border border-foreground/12 bg-card/70 px-5 text-sm font-semibold text-foreground backdrop-blur transition-all duration-200 hover:border-primary/30 hover:bg-card active:translate-y-px focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <span className="flex size-6 items-center justify-center rounded-full bg-mint text-primary transition-transform duration-200 group-hover/hero-secondary:translate-y-0.5">
                 <ArrowDown className="size-3.5" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function LandingHero({
             {...enter(0.74)}
             className="mt-9 flex items-center gap-3 text-xs text-subtle"
           >
-            <span className="flex size-8 items-center justify-center rounded-xl bg-card text-primary ring-1 ring-forest/10">
+            <span className="flex size-8 items-center justify-center rounded-xl bg-card text-primary ring-1 ring-foreground/10">
               <MousePointer2 className="size-4" aria-hidden="true" />
             </span>
             <p className="max-w-xs leading-relaxed">

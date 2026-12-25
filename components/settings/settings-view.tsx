@@ -13,6 +13,7 @@ import type { Profile, UnitPreference } from '@/lib/types'
 import { FormError, FormField, inputBaseClass } from '@/components/shared/form-field'
 import { SelectField } from '@/components/shared/select-field'
 import { PageHeader, SectionCard } from '@/components/shared/ui-bits'
+import { ThemeSelector } from '@/components/theme/theme-toggle'
 
 const UNIT_OPTIONS = [
   { value: 'kWh', label: 'kWh (kilowatt-hours)' },
@@ -115,6 +116,13 @@ export function SettingsView({
         description="Your profile, how units are labelled across the app, and your password."
       />
 
+      <SectionCard
+        title="Appearance"
+        description="Switch between Light and Dark Mode, or let Power at Home follow your device. The choice is remembered on this browser."
+      >
+        <ThemeSelector />
+      </SectionCard>
+
       <div className="stagger-children grid gap-5 lg:grid-cols-[1.15fr_1fr]">
         <SectionCard
           title="Profile"
@@ -186,17 +194,17 @@ export function SettingsView({
             <dl className="grid gap-3 text-sm">
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-subtle">Email</dt>
-                <dd className="truncate font-medium text-forest">{email}</dd>
+                <dd className="truncate font-medium text-foreground">{email}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-subtle">Member since</dt>
-                <dd className="text-forest">
+                <dd className="text-foreground">
                   {profile?.created_at ? formatDate(profile.created_at) : '—'}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-subtle">Currency</dt>
-                <dd className="text-forest">PKR (Rs)</dd>
+                <dd className="text-foreground">PKR (Rs)</dd>
               </div>
             </dl>
           </SectionCard>

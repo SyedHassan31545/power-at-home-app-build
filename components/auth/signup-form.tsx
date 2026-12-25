@@ -2,36 +2,21 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Eye, EyeOff, MailCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { createClient } from '@/lib/supabase/client'
 import { authCallbackUrl } from '@/lib/auth-redirect'
+import { cooldownSecondsFor, isRateLimit, signupErrorMessage } from '@/lib/auth-errors'
+import { formatCooldown, useCooldown } from '@/lib/use-cooldown'
 import { FormError, FormField, inputBaseClass } from '@/components/shared/form-field'
-
-function signupErrorMessage(error: unknown): string {
-  const { code, status } = (error ?? {}) as { code?: string; status?: number }
-  if (code === 'weak_password' || code === 'weak_password_too_short') {
-    return 'Choose a stronger password — at least 8 characters with a mix of letters and numbers.'
-  }
-  if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || status === 429) {
-    return 'Too many attempts. Please wait a few minutes and try again.'
-  }
-  if (code === 'email_address_not_authorized') {
-    return 'We could not send a confirmation link to this address yet. Please try again later or use a different email.'
-  }
-  if (code === 'email_address_invalid' || code === 'validation_failed') {
-    return 'Enter a valid email address.'
-  }
-  if (code === 'signup_disabled' || code === 'email_provider_disabled') {
-    return 'New sign-ups are unavailable right now.'
-  }
-  return 'Something went wrong while creating your account. Please try again.'
-}
 
 export function SignupForm() {
   const router = useRouter()
+  const submittingRef = useRef(false)
+  const cooldown = useCooldown()
+
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -40,9 +25,11 @@ export function SignupForm() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [sentTo, setSentTo] = useState<string | null>(null)
+  const [maybeExisting, setMaybeExisting] = useState(false)
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
+    if (submittingRef.current || cooldown.active) return
     setError(null)
 
     const name = fullName.trim()
@@ -64,6 +51,7 @@ export function SignupForm() {
       return
     }
 
+    submittingRef.current = true
     setLoading(true)
     try {
       const supabase = createClient()
@@ -83,13 +71,18 @@ export function SignupForm() {
         return
       }
 
-      // With email confirmation on, Supabase returns a user with no session.
-      // Existing accounts also land here as a neutral response.
+      // Email confirmation is on: Supabase returns a user with no session.
+      // An existing account comes back with an empty identities list.
+      setMaybeExisting(Boolean(data.user && data.user.identities?.length === 0))
       setSentTo(cleanEmail)
-      setLoading(false)
+      // One confirmation email per minute is plenty — stop accidental resends.
+      cooldown.start(60)
     } catch (caught) {
       console.error('[v0] Sign-up failed:', caught)
       setError(signupErrorMessage(caught))
+      if (isRateLimit(caught)) cooldown.start(cooldownSecondsFor(caught))
+    } finally {
+      submittingRef.current = false
       setLoading(false)
     }
   }
@@ -102,22 +95,54 @@ export function SignupForm() {
             <MailCheck className="size-4.5" aria-hidden="true" />
           </span>
           <div>
-            <p className="font-display font-semibold text-forest">Check your inbox</p>
-            <p className="mt-1 text-sm leading-relaxed text-subtle">
-              We sent a confirmation link to <span className="font-medium text-forest">{sentTo}</span>.
-              Open it to activate your account, then sign in.
+            <p className="font-display font-semibold text-foreground">
+              {maybeExisting ? 'Check your inbox or sign in' : 'Check your inbox'}
             </p>
+            {maybeExisting ? (
+              <p className="mt-1 text-sm leading-relaxed text-subtle">
+                We didn&apos;t create a new account for{' '}
+                <span className="font-medium text-foreground">{sentTo}</span> because one already
+                exists. <Link href="/auth/login" className="font-medium text-primary underline-offset-4 hover:underline">Sign in</Link>{' '}
+                or <Link href="/auth/forgot-password" className="font-medium text-primary underline-offset-4 hover:underline">reset your password</Link>{' '}
+                instead. If your account was never confirmed, check your inbox for the link.
+              </p>
+            ) : (
+              <p className="mt-1 text-sm leading-relaxed text-subtle">
+                We sent a confirmation link to{' '}
+                <span className="font-medium text-foreground">{sentTo}</span>. Open it to
+                activate your account, then sign in. It can take a minute to arrive — check spam
+                or promotions if you don&apos;t see it.
+              </p>
+            )}
           </div>
         </div>
-        <Link
-          href="/auth/login"
-          className="text-center text-sm font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Back to sign in
-        </Link>
+        <div className="flex flex-col gap-2 text-center text-sm">
+          <button
+            type="button"
+            onClick={() => {
+              setSentTo(null)
+              setMaybeExisting(false)
+            }}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Use a different email
+          </button>
+          <Link
+            href="/auth/login"
+            className="font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Back to sign in
+          </Link>
+        </div>
       </div>
     )
   }
+
+  const buttonLabel = loading
+    ? 'Creating your account…'
+    : cooldown.active
+      ? `Try again in ${formatCooldown(cooldown.remaining)}`
+      : 'Create account'
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
@@ -146,11 +171,7 @@ export function SignupForm() {
         />
       </FormField>
 
-      <FormField
-        label="Password"
-        htmlFor="signup-password"
-        hint="At least 8 characters."
-      >
+      <FormField label="Password" htmlFor="signup-password" hint="At least 8 characters.">
         <div className="relative">
           <Input
             id="signup-password"
@@ -190,8 +211,14 @@ export function SignupForm() {
 
       <FormError message={error} />
 
-      <Button type="submit" size="lg" className="h-11 w-full text-sm" disabled={loading}>
-        {loading ? 'Creating your account…' : 'Create account'}
+      <Button
+        type="submit"
+        size="lg"
+        className="h-11 w-full text-sm"
+        disabled={loading || cooldown.active}
+        aria-busy={loading}
+      >
+        {buttonLabel}
       </Button>
 
       <p className="text-center text-sm text-muted-foreground">

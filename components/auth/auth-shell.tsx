@@ -3,10 +3,11 @@ import type { ReactNode } from 'react'
 import { Check, ReceiptText } from 'lucide-react'
 import { CurrentBeams } from '@/components/motion/current-beams'
 import { BrandMark } from '@/components/shared/ui-bits'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
 
 const SAMPLE_LINES = [
   { label: '0 – 100 units', rate: '22.00', amount: '2,200', width: '15.3%', color: 'bg-lime' },
-  { label: '100 – 200 units', rate: '28.00', amount: '2,800', width: '19.4%', color: 'bg-mint' },
+  { label: '100 – 200 units', rate: '28.00', amount: '2,800', width: '19.4%', color: 'bg-brand-mint' },
   { label: '200 – 300 units', rate: '31.00', amount: '3,100', width: '21.5%', color: 'bg-chart-4' },
   { label: 'Above 300 · 150 units', rate: '42.00', amount: '6,300', width: '43.8%', color: 'bg-ivory' },
 ]
@@ -33,15 +34,18 @@ export function AuthShell({
           aria-hidden="true"
           className="line-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_80%_60%_at_0%_0%,black,transparent_70%)]"
         />
-        <Link
-          href="/"
-          className="relative flex w-fit items-center gap-2.5 rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          <BrandMark />
-          <span className="font-display text-base font-semibold tracking-tight text-forest">
-            Power at Home
-          </span>
-        </Link>
+        <div className="relative flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="flex w-fit items-center gap-2.5 rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <BrandMark />
+            <span className="font-display text-base font-semibold tracking-tight text-foreground">
+              Power at Home
+            </span>
+          </Link>
+          <ThemeToggle />
+        </div>
 
         <div className="relative flex flex-1 items-center py-10">
           <div className="w-full max-w-md">
@@ -49,7 +53,7 @@ export function AuthShell({
               aria-hidden="true"
               className="mb-4 block h-1 w-10 rounded-full bg-gradient-to-r from-primary to-lime"
             />
-            <h1 className="text-[1.8rem] leading-tight font-semibold tracking-[-0.03em] text-balance text-forest sm:text-[2.1rem]">
+            <h1 className="text-[1.8rem] leading-tight font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-[2.1rem]">
               {title}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{subtitle}</p>

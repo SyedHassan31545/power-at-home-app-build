@@ -143,14 +143,14 @@ export default async function AnalyticsPage() {
               {data.breakdown.map((item, index) => (
                 <li
                   key={item.id}
-                  className="rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                  className="rounded-2xl bg-surface/70 p-4 ring-1 ring-foreground/5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-medium text-forest">{item.name}</p>
+                      <p className="font-medium text-foreground">{item.name}</p>
                       <p className="text-xs text-subtle">{item.categoryName}</p>
                     </div>
-                    <p className="tabular shrink-0 font-medium text-forest">
+                    <p className="tabular shrink-0 font-medium text-foreground">
                       {formatKwh(item.monthlyKwh, units)}
                     </p>
                   </div>
@@ -169,7 +169,7 @@ export default async function AnalyticsPage() {
                       {formatNumber(item.watts)} W × {item.quantity} ×{' '}
                       {formatNumber(item.dailyHours, 1)} h × 30
                     </span>
-                    <span className="tabular shrink-0 font-medium text-forest">
+                    <span className="tabular shrink-0 font-medium text-foreground">
                       {data.effectiveRate !== null
                         ? formatPkr(item.monthlyKwh * data.effectiveRate)
                         : '—'}
@@ -177,7 +177,7 @@ export default async function AnalyticsPage() {
                   </div>
                 </li>
               ))}
-              <li className="flex items-baseline justify-between gap-3 rounded-2xl bg-mint px-4 py-3 text-sm font-semibold text-forest">
+              <li className="flex items-baseline justify-between gap-3 rounded-2xl bg-mint px-4 py-3 text-sm font-semibold text-foreground">
                 <span>Total estimate</span>
                 <span className="tabular text-right">
                   {formatKwh(data.totalMonthlyKwh, units)}
@@ -208,14 +208,14 @@ export default async function AnalyticsPage() {
                     className="border-b border-border/60 transition-colors duration-200 last:border-0 hover:bg-surface/60"
                   >
                     <td className="py-3 pr-4">
-                      <p className="font-medium text-forest">{item.name}</p>
+                      <p className="font-medium text-foreground">{item.name}</p>
                       <p className="text-xs text-subtle">{item.categoryName}</p>
                     </td>
                     <td className="tabular py-3 pr-4 text-xs text-subtle">
                       {formatNumber(item.watts)} W × {item.quantity} ×{' '}
                       {formatNumber(item.dailyHours, 1)} h × 30
                     </td>
-                    <td className="tabular py-3 pr-4 text-right font-medium text-forest">
+                    <td className="tabular py-3 pr-4 text-right font-medium text-foreground">
                       {formatKwh(item.monthlyKwh, units)}
                     </td>
                     <td className="py-3 pr-4">
@@ -229,7 +229,7 @@ export default async function AnalyticsPage() {
                         </span>
                       </div>
                     </td>
-                    <td className="tabular py-3 text-right text-forest">
+                    <td className="tabular py-3 text-right text-foreground">
                       {data.effectiveRate !== null
                         ? formatPkr(item.monthlyKwh * data.effectiveRate)
                         : '—'}
@@ -242,11 +242,11 @@ export default async function AnalyticsPage() {
                   <td colSpan={2} className="py-3 pr-4 text-xs font-semibold tracking-wide text-subtle">
                     Total estimate
                   </td>
-                  <td className="tabular py-3 pr-4 text-right font-semibold text-forest">
+                  <td className="tabular py-3 pr-4 text-right font-semibold text-foreground">
                     {formatKwh(data.totalMonthlyKwh, units)}
                   </td>
                   <td />
-                  <td className="tabular py-3 text-right font-semibold text-forest">
+                  <td className="tabular py-3 text-right font-semibold text-foreground">
                     {data.projectedMonthlyBill !== null
                       ? formatPkr(data.projectedMonthlyBill)
                       : '—'}
@@ -275,7 +275,7 @@ export default async function AnalyticsPage() {
               Logged
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-0.5 w-4 border-t-2 border-dashed border-forest" />
+              <span className="h-0.5 w-4 border-t-2 border-dashed border-chart-2" />
               Estimated
             </span>
           </div>
@@ -295,17 +295,17 @@ export default async function AnalyticsPage() {
               return (
                 <li
                   key={tip.id}
-                  className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface hover:ring-forest/10"
+                  className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-foreground/5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface hover:ring-foreground/10"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-primary ring-1 ring-forest/10">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-primary ring-1 ring-foreground/10">
                       <Icon className="size-4" aria-hidden="true" />
                     </span>
                     <Badge
                       variant="outline"
                       className={
                         tip.priority === 'high'
-                          ? 'border-primary/30 bg-mint text-forest'
+                          ? 'border-primary/30 bg-mint text-foreground'
                           : 'border-border bg-card text-subtle'
                       }
                     >
@@ -313,13 +313,13 @@ export default async function AnalyticsPage() {
                     </Badge>
                   </div>
                   <div>
-                    <h3 className="font-display font-semibold text-forest">{tip.title}</h3>
+                    <h3 className="font-display font-semibold text-foreground">{tip.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-subtle">{tip.description}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-forest">{tip.action}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground">{tip.action}</p>
                   </div>
                   {tip.monthlyKwhSavings > 0 ? (
                     <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border/70 pt-3">
-                      <span className="flex items-center gap-1.5 text-xs font-semibold text-forest">
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                         <TrendingUp className="size-3.5 text-primary" aria-hidden="true" />
                         Saves about {formatNumber(tip.monthlyKwhSavings, 1)} kWh/month
                       </span>

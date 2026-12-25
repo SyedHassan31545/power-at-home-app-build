@@ -1,6 +1,11 @@
-import { ChevronDownIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { inputBaseClass } from './form-field'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 export interface SelectOption {
   value: string
@@ -27,33 +32,35 @@ export function SelectField({
   'aria-label'?: string
 }) {
   return (
-    <div className={cn('relative', className)}>
-      <select
+    <Select
+      items={options}
+      value={value === '' ? null : value}
+      onValueChange={(next) => {
+        if (next !== null) onChange(String(next))
+      }}
+      disabled={disabled}
+    >
+      <SelectTrigger
         id={id}
         aria-label={ariaLabel}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        disabled={disabled}
         className={cn(
-          inputBaseClass,
-          'w-full appearance-none border border-input pr-9 font-medium text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50',
+          'h-10! w-full rounded-xl! bg-card! px-3! text-sm font-medium',
+          className,
         )}
       >
-        {placeholder ? (
-          <option value="" disabled>
-            {placeholder}
-          </option>
-        ) : null}
+        <SelectValue placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent className="rounded-xl! p-1 shadow-lg">
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
+          <SelectItem
+            key={option.value}
+            value={option.value}
+            className="rounded-lg! py-1.5! pl-2.5!"
+          >
             {option.label}
-          </option>
+          </SelectItem>
         ))}
-      </select>
-      <ChevronDownIcon
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
-      />
-    </div>
+      </SelectContent>
+    </Select>
   )
 }

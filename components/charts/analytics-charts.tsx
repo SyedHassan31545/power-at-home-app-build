@@ -52,8 +52,8 @@ export function DailyUsageChart({
         <BarChart data={data} margin={{ top: 16, right: 8, bottom: 0, left: -14 }}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2a9d86" />
-              <stop offset="100%" stopColor="#238c78" stopOpacity={0.7} />
+              <stop offset="0%" stopColor="var(--teal)" />
+              <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.75} />
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 5" />
@@ -86,7 +86,7 @@ export function DailyUsageChart({
             <ReferenceLine
               y={estimatedDailyKwh}
               ifOverflow="extendDomain"
-              stroke="var(--forest)"
+              stroke="var(--chart-2)"
               strokeDasharray="6 5"
               strokeWidth={1.5}
               label={{
@@ -121,7 +121,7 @@ export interface CategorySlice {
 
 const SLICE_COLORS = [
   'var(--chart-1)',
-  'var(--forest)',
+  'var(--chart-2)',
   'var(--chart-4)',
   'var(--chart-3)',
   'var(--chart-5)',
@@ -172,7 +172,7 @@ export function CategoryDonut({
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="tabular font-display text-2xl font-semibold text-forest">
+          <span className="tabular font-display text-2xl font-semibold text-foreground">
             <AnimatedNumber value={totalKwh} duration={1100} />
           </span>
           <span className="text-[11px] text-subtle">kWh / month</span>
@@ -193,7 +193,7 @@ export function CategoryDonut({
               </span>
               <span className="tabular flex shrink-0 items-center gap-2 text-xs text-subtle">
                 {slice.monthlyKwh.toLocaleString('en-US', { maximumFractionDigits: 1 })} kWh
-                <span className="w-9 text-right font-semibold text-forest">{share}%</span>
+                <span className="w-9 text-right font-semibold text-foreground">{share}%</span>
               </span>
             </li>
           )

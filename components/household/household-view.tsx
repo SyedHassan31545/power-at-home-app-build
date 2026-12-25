@@ -219,11 +219,11 @@ export function HouseholdView({ initial }: { initial: HouseholdInitial }) {
                 key={member.user_id}
                 className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition-colors duration-200 first:pt-1 last:pb-1 hover:bg-surface/60"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-mint font-display text-xs font-bold text-forest">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-mint font-display text-xs font-bold text-foreground">
                   {initialsOf(member.full_name)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-2 truncate text-sm font-medium text-forest">
+                  <p className="flex items-center gap-2 truncate text-sm font-medium text-foreground">
                     {member.full_name ?? 'Household member'}
                     {member.user_id === userId ? (
                       <span className="text-xs font-normal text-subtle">(you)</span>
@@ -237,7 +237,7 @@ export function HouseholdView({ initial }: { initial: HouseholdInitial }) {
                   variant="outline"
                   className={
                     member.role === 'owner'
-                      ? 'border-primary/30 bg-mint text-forest'
+                      ? 'border-primary/30 bg-mint text-foreground'
                       : 'border-border bg-card text-subtle'
                   }
                 >

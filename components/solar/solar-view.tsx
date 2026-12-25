@@ -277,10 +277,10 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
             </div>
           </SectionCard>
 
-          <details className="group rounded-2xl bg-card p-5 ring-1 ring-forest/10 open:ring-forest/20">
+          <details className="group rounded-2xl bg-card p-5 ring-1 ring-foreground/10 open:ring-foreground/20">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
               <span>
-                <span className="block font-display text-base font-semibold text-forest">
+                <span className="block font-display text-base font-semibold text-foreground">
                   Assumptions
                 </span>
                 <span className="mt-0.5 block text-sm leading-relaxed text-subtle">
@@ -289,7 +289,7 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                   {formatNumber(toNumber(lifetimeYears), 0)} year life
                 </span>
               </span>
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-forest transition-transform group-open:rotate-180">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-foreground transition-transform group-open:rotate-180">
                 <ChevronDown className="size-4" aria-hidden="true" />
               </span>
             </summary>
@@ -561,11 +561,11 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
             {estimates.map((estimate) => (
               <li
                 key={estimate.id}
-                className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-foreground/5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-display text-lg font-semibold text-forest">
+                    <p className="font-display text-lg font-semibold text-foreground">
                       {formatNumber(estimate.system_kw, 1)} kW system
                     </p>
                     <p className="text-xs text-subtle">
@@ -587,7 +587,7 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                   <div>
                     <dt className="text-xs text-subtle">Payback</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {estimate.payback_years !== null
                         ? `${formatNumber(estimate.payback_years, 1)} yrs`
                         : '—'}
@@ -595,19 +595,19 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                   </div>
                   <div>
                     <dt className="text-xs text-subtle">Monthly offset</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {formatPkr(estimate.monthly_savings)}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-subtle">Generation</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {formatNumber(estimate.monthly_generation, 0)} kWh
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-subtle">Net over system life</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {formatPkr(estimate.lifetime_net_savings)}
                     </dd>
                   </div>

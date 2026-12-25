@@ -323,7 +323,7 @@ function TariffFormBody({
 
         <fieldset className="rounded-xl bg-surface/70 p-4">
           <div className="flex items-center justify-between gap-3">
-            <legend className="text-sm font-semibold text-forest">Rate slabs</legend>
+            <legend className="text-sm font-semibold text-foreground">Rate slabs</legend>
             <Button
               type="button"
               variant="outline"
@@ -399,7 +399,7 @@ function TariffFormBody({
 
         <fieldset className="rounded-xl bg-surface/70 p-4">
           <div className="flex items-center justify-between gap-3">
-            <legend className="text-sm font-semibold text-forest">
+            <legend className="text-sm font-semibold text-foreground">
               Fixed and other charges (optional)
             </legend>
             <Button
@@ -424,7 +424,7 @@ function TariffFormBody({
           ) : (
             <div className="mt-3 flex flex-col gap-3">
               {charges.map((charge, index) => (
-                <div key={index} className="rounded-lg bg-card p-3 ring-1 ring-forest/10">
+                <div key={index} className="rounded-lg bg-card p-3 ring-1 ring-foreground/10">
                   <Input
                     aria-label={`Charge ${index + 1} name`}
                     placeholder="Fixed charges"

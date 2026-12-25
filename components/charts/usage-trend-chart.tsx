@@ -29,8 +29,8 @@ export function UsageTrendChart({ data }: { data: TrendPoint[] }) {
         <ComposedChart data={data} margin={{ top: 12, right: 8, bottom: 0, left: -14 }}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2a9d86" />
-              <stop offset="100%" stopColor="#238c78" stopOpacity={0.75} />
+              <stop offset="0%" stopColor="var(--teal)" />
+              <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.75} />
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 5" />
@@ -76,10 +76,10 @@ export function UsageTrendChart({ data }: { data: TrendPoint[] }) {
           <Line
             type="monotone"
             dataKey="estimatedKwh"
-            stroke="var(--forest)"
+            stroke="var(--chart-2)"
             strokeWidth={2}
             strokeDasharray="6 5"
-            dot={{ r: 2.5, fill: 'var(--background)', stroke: 'var(--forest)', strokeWidth: 1.5 }}
+            dot={{ r: 2.5, fill: 'var(--background)', stroke: 'var(--chart-2)', strokeWidth: 1.5 }}
             activeDot={{ r: 4.5 }}
             animationBegin={200}
             animationDuration={1100}

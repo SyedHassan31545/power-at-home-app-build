@@ -23,7 +23,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 const SAMPLE_SLABS = [
   { label: '0 – 100 units', rate: 22, amount: 2200, units: 100, color: 'bg-lime' },
-  { label: '100 – 200 units', rate: 28, amount: 2800, units: 100, color: 'bg-mint' },
+  { label: '100 – 200 units', rate: 28, amount: 2800, units: 100, color: 'bg-brand-mint' },
   { label: '200 – 300 units', rate: 31, amount: 3100, units: 100, color: 'bg-chart-4' },
   { label: 'Above 300 · 125 units', rate: 42, amount: 5250, units: 125, color: 'bg-ivory' },
 ]
@@ -38,12 +38,12 @@ const APPLIANCE_TILES = [
 
 const HOUSEHOLD_INITIALS = [
   { initials: 'SA', tone: 'bg-lime' },
-  { initials: 'HK', tone: 'bg-mint' },
-  { initials: 'RA', tone: 'bg-sky' },
+  { initials: 'HK', tone: 'bg-brand-mint' },
+  { initials: 'RA', tone: 'bg-brand-sky' },
 ]
 
 const CARD_CLASS =
-  'h-full rounded-3xl bg-card p-6 ring-1 ring-forest/10 shadow-[0_22px_50px_-42px_rgba(13,42,37,0.55)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-34px_rgba(13,42,37,0.45)]'
+  'h-full rounded-3xl bg-card p-6 ring-1 ring-foreground/10 shadow-[0_22px_50px_-42px_rgba(13,42,37,0.55)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-34px_rgba(13,42,37,0.45)]'
 
 export function FeaturesSection() {
   const reduceMotion = usePrefersReducedMotion()
@@ -56,7 +56,7 @@ export function FeaturesSection() {
             <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
               What&apos;s inside
             </p>
-            <h2 className="mt-3 font-display text-3xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-forest sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-3 font-display text-3xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-4xl lg:text-[2.75rem]">
               <SplitText text="A bill calculator that shows its work" />
             </h2>
           </div>
@@ -196,7 +196,7 @@ export function FeaturesSection() {
               <span className="flex size-10 items-center justify-center rounded-xl bg-mint text-primary">
                 <Sun className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-forest">
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
                 Solar payback, sized honestly
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-subtle">
@@ -206,7 +206,7 @@ export function FeaturesSection() {
               <div className="mt-auto pt-5">
                 <div className="rounded-2xl bg-mint/70 p-4 ring-1 ring-primary/10">
                   <div className="flex items-center justify-between gap-3 text-xs">
-                    <span className="font-medium text-forest">3.6 kW sample system</span>
+                    <span className="font-medium text-foreground">3.6 kW sample system</span>
                     <span className="rounded-full bg-forest px-2.5 py-1 text-[11px] font-semibold text-lime">
                       6.8 yr payback
                     </span>
@@ -217,13 +217,15 @@ export function FeaturesSection() {
                       y1="36"
                       x2="232"
                       y2="36"
-                      stroke="rgba(23, 63, 56, 0.22)"
+                      stroke="var(--foreground)"
+                      strokeOpacity={0.22}
                       strokeDasharray="4 5"
                       strokeWidth="1"
                     />
                     <motion.path
                       d="M 8 88 L 232 12 L 232 88 Z"
-                      fill="rgba(35, 140, 120, 0.12)"
+                      fill="var(--primary)"
+                      fillOpacity={0.14}
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
                       viewport={{ once: true, amount: 0.6 }}
@@ -235,7 +237,7 @@ export function FeaturesSection() {
                     <motion.path
                       d="M 8 88 L 232 12"
                       fill="none"
-                      stroke="#1f7d6b"
+                      stroke="var(--primary)"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       initial={{ pathLength: 0 }}
@@ -249,7 +251,8 @@ export function FeaturesSection() {
                       y1="88"
                       x2="232"
                       y2="88"
-                      stroke="rgba(23, 63, 56, 0.14)"
+                      stroke="var(--foreground)"
+                      strokeOpacity={0.14}
                       strokeWidth="1"
                     />
                   </svg>
@@ -268,7 +271,7 @@ export function FeaturesSection() {
               <span className="flex size-10 items-center justify-center rounded-xl bg-forest text-lime">
                 <Clock className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-forest">
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
                 Load-shedding planner
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-subtle">
@@ -276,12 +279,12 @@ export function FeaturesSection() {
                 with tips to pre-cool rooms before power returns.
               </p>
               <div className="mt-auto pt-5">
-                <div className="rounded-2xl bg-surface p-4 ring-1 ring-forest/5">
+                <div className="rounded-2xl bg-surface p-4 ring-1 ring-foreground/5">
                   <div className="flex items-center justify-between text-[11px] font-medium text-subtle">
                     <span>Sample evening timeline</span>
                     <span>Illustrative slots</span>
                   </div>
-                  <div className="relative mt-3 h-2.5 overflow-hidden rounded-full bg-forest/10">
+                  <div className="relative mt-3 h-2.5 overflow-hidden rounded-full bg-foreground/10">
                     <motion.span
                       initial={{ scaleX: 0 }}
                       whileInView={{ scaleX: 1 }}
@@ -304,7 +307,7 @@ export function FeaturesSection() {
                         ease: EASE_OUT,
                       }}
                       style={{ transformOrigin: 'left center' }}
-                      className="absolute inset-y-0 left-[64%] w-[16%] rounded-full bg-forest"
+                      className="absolute inset-y-0 left-[64%] w-[16%] rounded-full bg-chart-2"
                     />
                   </div>
                   <div className="tabular mt-2 flex justify-between text-[10px] text-subtle">
@@ -313,7 +316,7 @@ export function FeaturesSection() {
                     <span>10 PM</span>
                     <span>12 AM</span>
                   </div>
-                  <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-forest">
+                  <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-foreground">
                     <span className="relative flex size-2">
                       <span className="pulse-ring absolute inline-flex size-full rounded-full bg-primary opacity-70" />
                       <span className="relative inline-flex size-2 rounded-full bg-primary" />
@@ -328,10 +331,10 @@ export function FeaturesSection() {
           {/* Appliance inventory */}
           <Reveal delay={60} className="h-full">
             <SpotlightCard className={CARD_CLASS} spotlightColor="rgba(35, 140, 120, 0.1)">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-sky text-forest">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-sky text-foreground">
                 <Snowflake className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-forest">
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
                 Appliance inventory
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-subtle">
@@ -351,12 +354,12 @@ export function FeaturesSection() {
                         delay: reduceMotion ? 0 : index * 0.06,
                         ease: EASE_OUT,
                       }}
-                      className="rounded-xl bg-surface p-2.5 ring-1 ring-forest/5"
+                      className="rounded-xl bg-surface p-2.5 ring-1 ring-foreground/5"
                     >
                       <tile.icon className="size-4 text-primary" aria-hidden="true" />
-                      <p className="mt-2 text-[11px] font-medium text-forest">{tile.label}</p>
+                      <p className="mt-2 text-[11px] font-medium text-foreground">{tile.label}</p>
                       <p className="tabular text-[10px] text-subtle">{tile.value}</p>
-                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-forest/10">
+                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-foreground/10">
                         <motion.div
                           initial={{ scaleX: 0 }}
                           whileInView={{ scaleX: 1 }}
@@ -386,7 +389,7 @@ export function FeaturesSection() {
               <span className="flex size-10 items-center justify-center rounded-xl bg-lime text-forest">
                 <Users className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-forest">
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
                 One household, many members
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-subtle">
@@ -394,33 +397,33 @@ export function FeaturesSection() {
                 only the owner manages membership.
               </p>
               <div className="mt-auto pt-5">
-                <div className="rounded-2xl bg-surface p-4 ring-1 ring-forest/5">
+                <div className="rounded-2xl bg-surface p-4 ring-1 ring-foreground/5">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex -space-x-2">
                       {HOUSEHOLD_INITIALS.map((member) => (
                         <span
                           key={member.initials}
                           className={cn(
-                            'flex size-8 items-center justify-center rounded-full text-[10px] font-bold text-forest ring-2 ring-surface',
+                            'flex size-8 items-center justify-center rounded-full text-[10px] font-bold text-foreground ring-2 ring-surface',
                             member.tone,
                           )}
                         >
                           {member.initials}
                         </span>
                       ))}
-                      <span className="flex size-8 items-center justify-center rounded-full bg-forest text-ivory ring-2 ring-surface">
+                      <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-surface">
                         <Plus className="size-3.5" aria-hidden="true" />
                       </span>
                     </div>
-                    <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-forest">
+                    <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-foreground">
                       Shared ledger
                     </span>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-card px-3 py-2 ring-1 ring-forest/8">
+                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-card px-3 py-2 ring-1 ring-foreground/8">
                     <span className="text-[10px] font-semibold tracking-wide text-subtle uppercase">
                       Invite code · sample
                     </span>
-                    <span className="tabular text-sm font-semibold tracking-[0.18em] text-forest">
+                    <span className="tabular text-sm font-semibold tracking-[0.18em] text-foreground">
                       PAH-7K2Q
                     </span>
                   </div>
@@ -432,10 +435,10 @@ export function FeaturesSection() {
           {/* Recommendations */}
           <Reveal delay={180} className="h-full md:col-span-2 lg:col-span-1">
             <SpotlightCard className={CARD_CLASS} spotlightColor="rgba(35, 140, 120, 0.1)">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-chart-4/60 text-forest">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-sky text-primary">
                 <Lightbulb className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-forest">
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
                 Recommendations with receipts
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-subtle">

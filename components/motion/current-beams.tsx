@@ -27,8 +27,9 @@ export function CurrentBeams({
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const gradientId = `beams-${id}`
   const dark = variant === 'dark'
-  const baseStroke = dark ? 'rgba(221, 241, 124, 0.16)' : 'rgba(35, 140, 120, 0.16)'
-  const pulseStroke = dark ? '#ddf17c' : '#238c78'
+  const baseStroke = dark ? 'rgba(221, 241, 124, 0.16)' : 'var(--teal)'
+  const baseOpacity = dark ? 1 : 0.2
+  const pulseStroke = dark ? '#ddf17c' : 'var(--teal)'
 
   return (
     <svg
@@ -41,14 +42,14 @@ export function CurrentBeams({
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0.4">
           <stop offset="0%" stopColor={pulseStroke} stopOpacity="0" />
           <stop offset="35%" stopColor={pulseStroke} stopOpacity={dark ? 0.9 : 0.65} />
-          <stop offset="70%" stopColor={dark ? '#7fe3c9' : '#238c78'} stopOpacity={dark ? 0.85 : 0.5} />
+          <stop offset="70%" stopColor={dark ? '#7fe3c9' : 'var(--primary)'} stopOpacity={dark ? 0.85 : 0.5} />
           <stop offset="100%" stopColor={pulseStroke} stopOpacity="0" />
         </linearGradient>
       </defs>
 
       {paths.map((d, index) => (
         <g key={d}>
-          <path d={d} fill="none" stroke={baseStroke} strokeWidth={1} />
+          <path d={d} fill="none" stroke={baseStroke} strokeOpacity={baseOpacity} strokeWidth={1} />
           <path
             d={d}
             fill="none"

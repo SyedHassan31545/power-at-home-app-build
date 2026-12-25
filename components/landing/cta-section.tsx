@@ -22,7 +22,7 @@ export function CtaSection({
         <div className="grain relative overflow-hidden rounded-[2.5rem] bg-lime px-6 py-12 text-forest ring-1 ring-forest/10 sm:px-10 lg:px-14 lg:py-16">
           <div aria-hidden="true" className="absolute inset-0">
             <CurrentBeams variant="light" className="opacity-45" />
-            <div className="line-grid absolute inset-0 opacity-40 [mask-image:linear-gradient(to_right,transparent_30%,black)]" />
+            <div className="line-grid-ink absolute inset-0 opacity-40 [mask-image:linear-gradient(to_right,transparent_30%,black)]" />
           </div>
 
           <div className="relative grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-12">

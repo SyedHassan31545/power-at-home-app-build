@@ -427,11 +427,11 @@ export function BillView({ initial }: { initial: BillInitial }) {
             {plans.map((plan) => (
               <article
                 key={plan.id}
-                className="rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                className="rounded-2xl bg-surface/70 p-4 ring-1 ring-foreground/5"
               >
                 <header className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-base font-semibold text-forest">
+                    <h3 className="font-display text-base font-semibold text-foreground">
                       {plan.name}
                     </h3>
                     <p className="text-xs text-subtle">
@@ -455,14 +455,14 @@ export function BillView({ initial }: { initial: BillInitial }) {
                   {plan.versions.map((version) => (
                     <li
                       key={version.id}
-                      className="rounded-xl bg-card p-4 ring-1 ring-forest/10"
+                      className="rounded-xl bg-card p-4 ring-1 ring-foreground/10"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-medium text-forest">{version.label}</p>
+                        <p className="font-medium text-foreground">{version.label}</p>
                         {isVersionInForce(version, today) ? (
                           <Badge
                             variant="outline"
-                            className="border-primary/30 bg-mint text-forest"
+                            className="border-primary/30 bg-mint text-foreground"
                           >
                             In force today
                           </Badge>
@@ -482,7 +482,7 @@ export function BillView({ initial }: { initial: BillInitial }) {
                             className="flex items-baseline justify-between gap-3"
                           >
                             <span>{slabRange(slab)}</span>
-                            <span className="tabular font-medium text-forest">
+                            <span className="tabular font-medium text-foreground">
                               Rs {formatNumber(slab.rate, 2)}
                             </span>
                           </li>
@@ -554,7 +554,7 @@ export function BillView({ initial }: { initial: BillInitial }) {
                       key={value}
                       type="button"
                       onClick={() => setUnits(String(value))}
-                      className="tabular rounded-full bg-mint px-3 py-1 text-xs font-semibold text-forest transition-colors hover:bg-lime focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="tabular rounded-full bg-mint px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                     >
                       {value} units
                       {value === Math.round(initial.applianceMonthlyKwh) && value > 0
@@ -603,7 +603,7 @@ export function BillView({ initial }: { initial: BillInitial }) {
 
               {preview.kind === 'ready' ? (
                 <p className="text-xs leading-relaxed text-subtle">
-                  Priced with <span className="font-medium text-forest">{preview.planName}</span> ·{' '}
+                  Priced with <span className="font-medium text-foreground">{preview.planName}</span> ·{' '}
                   {preview.version.label}. Saving stores a snapshot of these rates with the
                   estimate.
                 </p>
@@ -641,7 +641,7 @@ export function BillView({ initial }: { initial: BillInitial }) {
                     >
                       {[
                         { value: preview.result.energyCharges, color: 'bg-lime' },
-                        { value: preview.result.fixedCharges, color: 'bg-mint' },
+                        { value: preview.result.fixedCharges, color: 'bg-brand-mint' },
                         { value: preview.result.perUnitCharges, color: 'bg-chart-4' },
                         { value: preview.result.percentCharges, color: 'bg-teal' },
                       ]
@@ -742,10 +742,10 @@ export function BillView({ initial }: { initial: BillInitial }) {
         ) : (
           <ul className="flex flex-col gap-3">
             {estimates.map((estimate) => (
-              <li key={estimate.id} className="rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5">
+              <li key={estimate.id} className="rounded-2xl bg-surface/70 p-4 ring-1 ring-foreground/5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="tabular font-display text-xl font-semibold text-forest">
+                    <p className="tabular font-display text-xl font-semibold text-foreground">
                       {formatPkr(estimate.total_amount, 2)}
                     </p>
                     <p className="mt-0.5 text-xs leading-relaxed text-subtle">
@@ -782,7 +782,7 @@ export function BillView({ initial }: { initial: BillInitial }) {
                       {estimate.lines.map((line) => (
                         <li key={line.id} className="flex items-baseline justify-between gap-4 py-1.5">
                           <span className="text-subtle">{line.label}</span>
-                          <span className="tabular text-forest">
+                          <span className="tabular text-foreground">
                             {formatNumber(line.amount, 2)}
                           </span>
                         </li>
