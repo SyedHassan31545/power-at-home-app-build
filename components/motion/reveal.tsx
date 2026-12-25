@@ -1,52 +1,43 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@/components/motion/use-prefers-reduced-motion'
 import { cn } from '@/lib/utils'
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
+
 /**
- * Reveals its children once they scroll into view.
- * Animation lives in globals.css (.reveal) so reduced-motion users see content immediately.
+ * Reveals its children once they scroll into view. Only opacity and transform
+ * animate; reduced-motion users get the same tree with an instant transition.
  */
 export function Reveal({
   children,
   className,
   delay = 0,
+  y = 18,
 }: {
   children: ReactNode
   className?: string
+  /** Delay in milliseconds. */
   delay?: number
+  y?: number
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(
-    () => typeof window !== 'undefined' && typeof IntersectionObserver === 'undefined',
-  )
-
-  useEffect(() => {
-    const node = ref.current
-    if (!node || visible) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true)
-            observer.disconnect()
-          }
-        }
-      },
-      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [visible])
+  const reduceMotion = usePrefersReducedMotion()
 
   return (
-    <div
-      ref={ref}
-      data-visible={visible ? 'true' : 'false'}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={cn('reveal', className)}
+    <motion.div
+      className={cn(className)}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12, margin: '0px 0px -6% 0px' }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.65,
+        delay: reduceMotion ? 0 : delay / 1000,
+        ease: EASE_OUT,
+      }}
     >
       {children}
-    </div>
+    </motion.div>
   )
 }

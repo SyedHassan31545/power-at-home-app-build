@@ -268,10 +268,11 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard
           label="Appliances tracked"
           value={formatNumber(appliances.length)}
+          ticker={{ value: appliances.length }}
           icon={Plug}
           tone="mint"
           hint="Across your whole household"
@@ -279,24 +280,27 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
         <StatCard
           label="Estimated daily"
           value={formatNumber(totalDaily, 2)}
+          ticker={{ value: totalDaily, decimals: 2 }}
           unit="kWh"
           tone="sky"
         />
         <StatCard
           label="Estimated monthly"
           value={formatNumber(totalMonthly, 1)}
+          ticker={{ value: totalMonthly, decimals: 1 }}
           unit={unitPreference === 'units' ? 'units' : 'kWh'}
           tone="lime"
         />
         <StatCard
           label="Usage logs saved"
           value={formatNumber(entries.length)}
+          ticker={{ value: entries.length }}
           hint="Most recent 60 shown below"
         />
       </div>
 
       <section aria-labelledby="inventory-heading" className="flex flex-col gap-4">
-        <h2 id="inventory-heading" className="font-display text-lg font-semibold text-forest">
+        <h2 id="inventory-heading" className="font-display text-lg font-semibold text-foreground">
           Your inventory
         </h2>
 
@@ -313,11 +317,11 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
             }
           />
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="stagger-children grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {appliances.map((appliance) => (
               <li
                 key={appliance.id}
-                className="flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-forest/10"
+                className="flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-foreground/10 shadow-[0_20px_44px_-38px_rgba(13,42,37,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:ring-foreground/15 hover:shadow-[0_24px_48px_-30px_rgba(13,42,37,0.45)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -325,7 +329,7 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
                       <CategoryIcon name={appliance.categoryIcon} className="size-5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate font-display font-semibold text-forest">
+                      <p className="truncate font-display font-semibold text-foreground">
                         {appliance.name}
                       </p>
                       <p className="text-xs text-subtle">{appliance.categoryName}</p>
@@ -361,7 +365,7 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
 
                 <div className="flex items-end justify-between gap-3 border-t border-border/70 pt-3">
                   <div>
-                    <p className="tabular font-display text-xl font-semibold text-forest">
+                    <p className="tabular font-display text-xl font-semibold text-foreground">
                       {formatKwh(appliance.monthlyKwh, unitPreference)}
                     </p>
                     <p className="text-xs text-subtle">estimated per month</p>
@@ -478,11 +482,11 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
               {entries.slice(0, 12).map((entry) => (
                 <li
                   key={entry.id}
-                  className="rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                  className="rounded-2xl bg-surface/70 p-4 ring-1 ring-foreground/5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-medium text-forest">{entry.applianceName}</p>
+                      <p className="font-medium text-foreground">{entry.applianceName}</p>
                       <p className="mt-0.5 text-xs text-subtle">{formatDate(entry.entryDate)}</p>
                     </div>
                     <Button
@@ -499,17 +503,17 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
                   <dl className="mt-3 grid grid-cols-3 gap-3 border-t border-border/70 pt-3 text-sm">
                     <div>
                       <dt className="text-xs text-subtle">Hours</dt>
-                      <dd className="tabular mt-0.5 text-forest">
+                      <dd className="tabular mt-0.5 text-foreground">
                         {formatNumber(entry.hours, 1)}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-xs text-subtle">Units</dt>
-                      <dd className="tabular mt-0.5 text-forest">{entry.quantity}</dd>
+                      <dd className="tabular mt-0.5 text-foreground">{entry.quantity}</dd>
                     </div>
                     <div>
                       <dt className="text-xs text-subtle">Energy</dt>
-                      <dd className="tabular mt-0.5 font-medium text-forest">
+                      <dd className="tabular mt-0.5 font-medium text-foreground">
                         {formatNumber(entry.kwh, 2)} kWh
                       </dd>
                     </div>
@@ -535,7 +539,7 @@ export function AppliancesView({ initial }: { initial: AppliancesInitial }) {
               <TableBody>
                 {entries.slice(0, 12).map((entry) => (
                   <TableRow key={entry.id}>
-                    <TableCell className="font-medium text-forest">
+                    <TableCell className="font-medium text-foreground">
                       {entry.applianceName}
                     </TableCell>
                     <TableCell className="text-subtle">{formatDate(entry.entryDate)}</TableCell>

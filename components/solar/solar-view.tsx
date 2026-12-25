@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { ChevronDown, Sun, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { AnimatedNumber } from '@/components/motion/animated-number'
 import { apiRequest } from '@/lib/api'
 import {
   calculateSolar,
@@ -276,10 +277,10 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
             </div>
           </SectionCard>
 
-          <details className="group rounded-2xl bg-card p-5 ring-1 ring-forest/10 open:ring-forest/20">
+          <details className="group rounded-2xl bg-card p-5 ring-1 ring-foreground/10 open:ring-foreground/20">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
               <span>
-                <span className="block font-display text-base font-semibold text-forest">
+                <span className="block font-display text-base font-semibold text-foreground">
                   Assumptions
                 </span>
                 <span className="mt-0.5 block text-sm leading-relaxed text-subtle">
@@ -288,7 +289,7 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                   {formatNumber(toNumber(lifetimeYears), 0)} year life
                 </span>
               </span>
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-forest transition-transform group-open:rotate-180">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-foreground transition-transform group-open:rotate-180">
                 <ChevronDown className="size-4" aria-hidden="true" />
               </span>
             </summary>
@@ -368,7 +369,7 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
         </div>
 
         <div className="lg:sticky lg:top-6 lg:self-start">
-          <div className="flex flex-col gap-4 rounded-2xl bg-forest p-5 text-ivory sm:p-6">
+          <div className="grain relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-forest to-forest-deep p-5 text-ivory shadow-[0_30px_60px_-36px_rgba(13,42,37,0.7)] sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-semibold tracking-[0.16em] text-ivory/55 uppercase">
                 Solar estimate
@@ -391,26 +392,58 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                   <div className="col-span-2">
                     <p className="text-xs tracking-wide text-ivory/55 uppercase">Payback period</p>
                     <p className="tabular mt-1 font-display text-4xl leading-none font-semibold text-lime">
-                      {result.paybackYears !== null
-                        ? `${formatNumber(result.paybackYears, 1)} yrs`
-                        : 'No payback'}
+                      {result.paybackYears !== null ? (
+                        <AnimatedNumber
+                          value={result.paybackYears}
+                          decimals={1}
+                          suffix=" yrs"
+                          duration={1100}
+                        />
+                      ) : (
+                        'No payback'
+                      )}
                     </p>
                     <p className="mt-1.5 text-xs text-ivory/60">
                       {result.paybackYears !== null
                         ? 'Before any tariff increases — inflation only makes it faster.'
                         : 'A zero bill leaves nothing to offset.'}
                     </p>
+                    {result.paybackYears !== null && result.assumptions.lifetimeYears > 0 ? (
+                      <div className="mt-4">
+                        <div className="flex items-baseline justify-between gap-3 text-[11px] text-ivory/55">
+                          <span>Payback timeline</span>
+                          <span className="tabular text-ivory/75">
+                            {formatNumber(result.paybackYears, 1)} of{' '}
+                            {formatNumber(result.assumptions.lifetimeYears, 0)} yrs
+                          </span>
+                        </div>
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-ivory/10">
+                          <div
+                            className="bar-grow h-full rounded-full bg-gradient-to-r from-lime to-[#7fe3c9]"
+                            style={{
+                              width: `${Math.min(
+                                100,
+                                (result.paybackYears / result.assumptions.lifetimeYears) * 100,
+                              )}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-ivory/45">
+                          The filled span is how long it takes to recover the installation cost.
+                        </p>
+                      </div>
+                    ) : null}
                   </div>
                   <div>
                     <p className="text-xs tracking-wide text-ivory/55 uppercase">Monthly offset</p>
                     <p className="tabular mt-1 font-display text-2xl font-semibold">
-                      {formatPkr(result.monthlySavings)}
+                      <AnimatedNumber value={result.monthlySavings} prefix="Rs " duration={1000} />
                     </p>
                   </div>
                   <div>
                     <p className="text-xs tracking-wide text-ivory/55 uppercase">Annual offset</p>
                     <p className="tabular mt-1 font-display text-2xl font-semibold">
-                      {formatPkr(result.annualSavings)}
+                      <AnimatedNumber value={result.annualSavings} prefix="Rs " duration={1000} />
                     </p>
                   </div>
                 </div>
@@ -474,16 +507,18 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-3">
         <StatCard
           label="Saved estimates"
           value={formatNumber(estimates.length)}
+          ticker={{ value: estimates.length }}
           icon={Sun}
           tone="mint"
         />
         <StatCard
           label="Suggested size"
           value={suggestedKw > 0 ? formatNumber(suggestedKw, 1) : '—'}
+          ticker={suggestedKw > 0 ? { value: suggestedKw, decimals: 1 } : undefined}
           unit={suggestedKw > 0 ? 'kW' : undefined}
           hint="Covers your entered monthly units"
           tone="sky"
@@ -496,6 +531,11 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                 ? `${formatNumber(estimates[0].payback_years, 1)} yrs`
                 : '—'
               : '—'
+          }
+          ticker={
+            estimates[0] && estimates[0].payback_years !== null
+              ? { value: estimates[0].payback_years, decimals: 1, suffix: ' yrs' }
+              : undefined
           }
           hint={
             estimates[0]
@@ -521,11 +561,11 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
             {estimates.map((estimate) => (
               <li
                 key={estimate.id}
-                className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-forest/5"
+                className="flex flex-col gap-3 rounded-2xl bg-surface/70 p-4 ring-1 ring-foreground/5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-display text-lg font-semibold text-forest">
+                    <p className="font-display text-lg font-semibold text-foreground">
                       {formatNumber(estimate.system_kw, 1)} kW system
                     </p>
                     <p className="text-xs text-subtle">
@@ -547,7 +587,7 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                   <div>
                     <dt className="text-xs text-subtle">Payback</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {estimate.payback_years !== null
                         ? `${formatNumber(estimate.payback_years, 1)} yrs`
                         : '—'}
@@ -555,19 +595,19 @@ export function SolarView({ initial }: { initial: SolarInitial }) {
                   </div>
                   <div>
                     <dt className="text-xs text-subtle">Monthly offset</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {formatPkr(estimate.monthly_savings)}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-subtle">Generation</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {formatNumber(estimate.monthly_generation, 0)} kWh
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-subtle">Net over system life</dt>
-                    <dd className="tabular font-medium text-forest">
+                    <dd className="tabular font-medium text-foreground">
                       {formatPkr(estimate.lifetime_net_savings)}
                     </dd>
                   </div>

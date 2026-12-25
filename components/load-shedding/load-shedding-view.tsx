@@ -373,10 +373,11 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-3">
         <StatCard
           label="Upcoming slots"
           value={formatNumber(upcoming.length)}
+          ticker={{ value: upcoming.length }}
           icon={CalendarClock}
           tone="mint"
           hint={`${formatNumber(totalUpcomingHours, 1)} hour${totalUpcomingHours === 1 ? '' : 's'} scheduled`}
@@ -397,6 +398,7 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
         <StatCard
           label="Cooling load"
           value={formatNumber(initial.coolingMonthlyKwh, 0)}
+          ticker={{ value: initial.coolingMonthlyKwh, decimals: 0 }}
           unit="kWh/mo"
           hint={
             initial.coolingMonthlyKwh > 0
@@ -408,12 +410,12 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
       </div>
 
       {initial.coolingMonthlyKwh > 0 ? (
-        <div className="flex items-start gap-3 rounded-2xl bg-mint p-4">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-primary">
+        <div className="flex items-start gap-3 rounded-2xl bg-gradient-to-br from-mint via-mint to-sky/60 p-4 ring-1 ring-primary/10 shadow-[0_22px_50px_-40px_rgba(13,42,37,0.55)]">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-primary shadow-sm">
             <Lightbulb className="size-4.5" aria-hidden="true" />
           </span>
           <div>
-            <p className="font-display font-semibold text-forest">Pre-cool before each slot</p>
+            <p className="font-display font-semibold text-foreground">Pre-cool before each slot</p>
             <p className="mt-1 text-sm leading-relaxed text-subtle">
               Cooling is roughly {formatNumber(initial.coolingMonthlyKwh, 0)} kWh a month for
               your household (about {formatNumber(coolingDaily, 1)} kWh a day). Cooling rooms
@@ -451,7 +453,7 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
                 <h3 className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">
                   {group.label}
                 </h3>
-                <ul className="mt-2.5 flex flex-col gap-3">
+                <ul className="stagger-children mt-2.5 flex flex-col gap-3">
                   {group.items.map((slot) => {
                     const active =
                       Date.parse(slot.starts_at) <= nowMs && Date.parse(slot.ends_at) >= nowMs
@@ -462,10 +464,10 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
                     return (
                       <li
                         key={slot.id}
-                        className="flex flex-col gap-3 rounded-2xl bg-background p-4 ring-1 ring-forest/10 sm:flex-row sm:items-start sm:justify-between"
+                        className="flex flex-col gap-3 rounded-2xl bg-background p-4 ring-1 ring-foreground/10 transition-all duration-300 hover:-translate-y-0.5 hover:ring-foreground/15 hover:shadow-[0_22px_44px_-32px_rgba(13,42,37,0.45)] sm:flex-row sm:items-start sm:justify-between"
                       >
                         <div className="flex gap-4">
-                          <div className="w-[4.5rem] shrink-0 rounded-xl bg-forest px-2 py-2.5 text-center text-ivory">
+                          <div className="w-[4.5rem] shrink-0 rounded-xl bg-gradient-to-br from-forest to-forest-deep px-2 py-2.5 text-center text-ivory shadow-[0_12px_24px_-16px_rgba(13,42,37,0.8)]">
                             <p className="tabular font-display text-sm font-semibold">
                               {formatTime(slot.starts_at)}
                             </p>
@@ -476,7 +478,7 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
                           </div>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-display font-semibold text-forest">{slot.title}</p>
+                              <p className="font-display font-semibold text-foreground">{slot.title}</p>
                               {active ? (
                                 <Badge className="bg-lime text-forest hover:bg-lime">
                                   Happening now
@@ -525,8 +527,8 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
       </SectionCard>
 
       {past.length > 0 ? (
-        <details className="rounded-2xl bg-card p-5 ring-1 ring-forest/10">
-          <summary className="cursor-pointer list-none font-display text-base font-semibold text-forest focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+        <details className="rounded-2xl bg-card p-5 ring-1 ring-foreground/10">
+          <summary className="cursor-pointer list-none font-display text-base font-semibold text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
             Past slots
             <span className="ml-2 text-xs font-normal text-subtle">({past.length})</span>
           </summary>
@@ -534,7 +536,7 @@ export function LoadSheddingView({ initial }: { initial: LoadSheddingInitial }) 
             {past.slice(0, 20).map((slot) => (
               <li key={slot.id} className="flex items-center justify-between gap-3 py-2.5">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-forest">{slot.title}</p>
+                  <p className="truncate text-sm font-medium text-foreground">{slot.title}</p>
                   <p className="text-xs text-subtle">
                     {formatDate(slot.starts_at)} · {formatTime(slot.starts_at)} –{' '}
                     {formatTime(slot.ends_at)}

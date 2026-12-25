@@ -37,6 +37,7 @@
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
   --color-teal: var(--teal);
   --color-mint: var(--mint);
   --color-sky: var(--sky);
@@ -44,6 +45,10 @@
   --color-ivory: var(--ivory);
   --color-surface: var(--surface);
   --color-subtle: var(--subtle);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-sky: var(--brand-sky);
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) * 0.6);
@@ -60,10 +65,15 @@
   --ivory: #f6faf7;
   --surface: #edf5f0;
   --forest: #173f38;
+  --forest-deep: #0d2a25;
   --teal: #238c78;
   --mint: #ddf2e8;
   --sky: #d8edfa;
   --lime: #ddf17c;
+  /* Fixed brand tints for artwork that should stay bright on dark panels in both themes. */
+  --brand-lime: #ddf17c;
+  --brand-mint: #ddf2e8;
+  --brand-sky: #d8edfa;
   /* Brief's muted text #70817a darkened slightly so small copy clears 4.5:1 on white and ivory. */
   --subtle: #5f726b;
 
@@ -75,6 +85,10 @@
   --popover-foreground: #173f38;
   --primary: #1f7d6b;
   --primary-foreground: #ffffff;
+  --primary-hover: #173f38;
+  --grid-line: rgba(23, 63, 56, 0.07);
+  --grid-dot: #173f38;
+  --card-highlight: rgba(255, 255, 255, 0.5);
   --secondary: #edf5f0;
   --secondary-foreground: #173f38;
   --muted: #edf5f0;
@@ -101,6 +115,77 @@
   --sidebar-ring: #238c78;
 }
 
+/*
+ * Dark theme: a designed low-glare forest night, not an inversion.
+ * Brand panels (forest/ivory) and lime accents keep their fixed identity;
+ * surfaces, text and tinted cards are re-tuned for contrast on dark ground.
+ */
+.dark {
+  color-scheme: dark;
+
+  /* Brand anchors that stay constant so dark panels keep working */
+  --ivory: #f6faf7;
+  --forest: #173f38;
+  --forest-deep: #0d2a25;
+  --brand-lime: #ddf17c;
+  --brand-mint: #ddf2e8;
+  --brand-sky: #d8edfa;
+  --lime: #ddf17c;
+
+  /* Surfaces */
+  --background: #101b18;
+  --foreground: #f2f7f4;
+  --card: #1c302a;
+  --card-foreground: #f2f7f4;
+  --popover: #213a32;
+  --popover-foreground: #f2f7f4;
+  --secondary: #172622;
+  --secondary-foreground: #f2f7f4;
+  --muted: #172622;
+  --muted-foreground: #a5b8ae;
+  --accent: #243b34;
+  --accent-foreground: #f2f7f4;
+  --surface: #172622;
+  --subtle: #a5b8ae;
+
+  /* Actions and states */
+  --primary: #55bfa4;
+  --primary-foreground: #08201a;
+  --primary-hover: #7ad3bb;
+  --destructive: #ff8f85;
+  --destructive-foreground: #1b0a08;
+  --border: #30483f;
+  --input: #3a554b;
+  --ring: #55bfa4;
+
+  /* Tinted accent surfaces (readable with light text) */
+  --teal: #7fd6bd;
+  --mint: #1b352d;
+  --sky: #16303d;
+
+  /* Data visualisation */
+  --chart-1: #55bfa4;
+  --chart-2: #a9e6cc;
+  --chart-3: #d6e86b;
+  --chart-4: #8cc9ec;
+  --chart-5: #8ba59b;
+
+  /* Sidebar */
+  --sidebar: #14231f;
+  --sidebar-foreground: #f2f7f4;
+  --sidebar-primary: #55bfa4;
+  --sidebar-primary-foreground: #08201a;
+  --sidebar-accent: #243b34;
+  --sidebar-accent-foreground: #f2f7f4;
+  --sidebar-border: #30483f;
+  --sidebar-ring: #55bfa4;
+
+  /* Decorative helpers */
+  --grid-line: rgba(242, 247, 244, 0.06);
+  --grid-dot: rgba(242, 247, 244, 0.22);
+  --card-highlight: rgba(255, 255, 255, 0.06);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -111,6 +196,7 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: 'ss01', 'cv01';
+    text-rendering: optimizeLegibility;
   }
   h1,
   h2,
@@ -119,11 +205,100 @@
     @apply font-display;
     letter-spacing: -0.02em;
   }
+  ::selection {
+    background: var(--lime);
+    color: var(--forest);
+  }
 }
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Lenis smooth scroll (landing only) ---------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ---------- Surface textures ---------- */
+
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.line-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Ink-coloured grid for use on bright surfaces such as the lime CTA card. */
+.line-grid-ink {
+  background-image:
+    linear-gradient(to right, rgba(23, 63, 56, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 63, 56, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---------- Theme change motion ---------- */
+
+/* Colours ease between themes; opt out for people who prefer reduced motion.
+   Kept in the base layer so Tailwind's own transition utilities still win. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+      transition-property: background-color, border-color, color, fill, stroke, outline-color;
+      transition-duration: 240ms;
+      transition-timing-function: ease;
+    }
+  }
+}
+
+/* ---------- Split headline reveal ---------- */
+
+.split-word {
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-split-active='true'] .split-word {
+  transform: translateY(0);
+}
+
+/* ---------- Entrance & ambient keyframes ---------- */
 
 @keyframes rise-in {
   from {
@@ -168,6 +343,20 @@
   animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.grow-y {
+  transform-origin: bottom center;
+  animation: grow-y 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes sheen {
   from {
     background-position: 200% 0;
@@ -176,6 +365,146 @@
     background-position: -200% 0;
   }
 }
+
+/* Staggered entrance for dashboard groups rendered on the server. */
+.stagger-children > * {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-children > *:nth-child(1) {
+  animation-delay: 30ms;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 90ms;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 150ms;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 210ms;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 270ms;
+}
+.stagger-children > *:nth-child(6) {
+  animation-delay: 330ms;
+}
+.stagger-children > *:nth-child(7) {
+  animation-delay: 390ms;
+}
+.stagger-children > *:nth-child(8) {
+  animation-delay: 450ms;
+}
+
+/* ---------- Energy motion ---------- */
+
+@keyframes beam-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1400;
+  }
+}
+
+.beam-flow {
+  animation: beam-flow var(--beam-duration, 7s) linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 38s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.scroll-cue {
+  animation: scroll-cue 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes shimmer-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+.shimmer-sweep {
+  animation: shimmer-sweep 2.6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -187,10 +516,25 @@
     transition: none;
   }
   .rise-in,
-  .bar-grow {
-    animation: none;
-  }
+  .bar-grow,
+  .grow-y,
+  .stagger-children > *,
+  .beam-flow,
+  .pulse-ring,
+  .float-soft,
+  .marquee-track,
+  .scroll-cue,
+  .shimmer-sweep,
+  .spin-slow,
   .sheen {
-    animation: none;
+    animation: none !important;
+  }
+  .stagger-children > * {
+    opacity: 1;
+    transform: none;
+  }
+  .split-word {
+    transform: none !important;
+    transition: none !important;
   }
 }

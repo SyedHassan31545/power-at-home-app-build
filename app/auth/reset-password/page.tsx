@@ -11,7 +11,9 @@ export default async function ResetPasswordPage() {
     data: { user },
   } = await supabase.auth.getUser()
 
-  if (!user) redirect('/auth/forgot-password')
+  // Opened without a recovery session: the link expired, was already used, or
+  // was opened in a different browser than the one that requested it.
+  if (!user) redirect('/auth/error?reason=reset')
 
   return (
     <AuthShell
